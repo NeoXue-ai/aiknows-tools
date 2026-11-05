@@ -4,7 +4,7 @@ The path from "code on main" to "site serving DB-backed content". Do these in or
 
 ## Pre-flight
 
-- [x] Code pushed to `NeoXue-ai/aiknows-tools` (private) — `main` branch
+- [x] Code pushed to `Ne0x-ai/aiknows-tools` (private) — `main` branch
 - [x] Vercel project created and linked to GitHub
 - [x] Initial production deploy succeeded at `https://aiknows.tools`
 - [x] Supabase Cloud project created (`sbvsvrjbzjuxgcsulkvn`)
