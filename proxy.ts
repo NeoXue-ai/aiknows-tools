@@ -1,26 +1,77 @@
-import {legacyPaginationPath} from "@/features/catalog/urls";
+import { legacyPaginationPath } from "@/features/catalog/urls";
+import { createLegacyResolver } from "@/features/catalog/legacy";
 import { NextResponse, type NextRequest } from "next/server";
 import slugs from "@/.catalog/slugs.json";
+import legacy from "@/.catalog/legacy.json";
 const SLUGS = new Set(slugs);
-
+// Built once per isolate. The list is pre-reconciled against the live catalog
+// by `pnpm catalog:build`, so this can never 410 a page that exists.
+const resolveLegacy = createLegacyResolver(legacy);
 
 // TLD suffixes a scraper can mangle onto a domain slug. Order doesn't matter —
 // `lookupRealSlug` short-circuits on the first hit, and Set.has() is O(1).
 // Kept conservative: real public-suffix-style TLDs only, no word collisions.
 const TLD_SUFFIXES = [
-  "com", "io", "ai", "org", "net", "id", "app", "pro", "site", "cloud",
-  "top", "dev", "co", "tech", "me", "info", "biz", "us", "uk", "tv",
-  "cc", "gg", "nu", "xyz", "fm", "ws", "la", "sh", "to", "ly",
+  "com",
+  "io",
+  "ai",
+  "org",
+  "net",
+  "id",
+  "app",
+  "pro",
+  "site",
+  "cloud",
+  "top",
+  "dev",
+  "co",
+  "tech",
+  "me",
+  "info",
+  "biz",
+  "us",
+  "uk",
+  "tv",
+  "cc",
+  "gg",
+  "nu",
+  "xyz",
+  "fm",
+  "ws",
+  "la",
+  "sh",
+  "to",
+  "ly",
 ];
 
 // Top-level static route names — these live under their own segments and
 // MUST NOT be treated as tool slugs. Anything else single-segment under /
 // is either a known tool (→ /tools/<slug>) or a real 404.
 const ROOT_DENY = new Set([
-  "search", "tools", "categories", "blog", "latest", "trending", "pricing",
-  "submit", "about", "faq", "contact", "collections", "admin",
-  "login", "auth", "api", "sitemap", "robots", "manifest",
-  "_next", "favicon.ico", "opengraph-image", "twitter-image", "apple-icon",
+  "search",
+  "tools",
+  "categories",
+  "blog",
+  "latest",
+  "trending",
+  "pricing",
+  "submit",
+  "about",
+  "faq",
+  "contact",
+  "collections",
+  "admin",
+  "login",
+  "auth",
+  "api",
+  "sitemap",
+  "robots",
+  "manifest",
+  "_next",
+  "favicon.ico",
+  "opengraph-image",
+  "twitter-image",
+  "apple-icon",
 ]);
 
 // Given a request segment like "lexi4-com" or "100leadcom", find the real
@@ -39,6 +90,42 @@ function lookupRealSlug(segment: string): string | null {
   }
   return null;
 }
+
+// Served for the 2.3k tool URLs retired in the Oct 2026 overhaul. Rendered as a
+// fixed string on purpose: no pathname is ever interpolated, so a crafted URL
+// can't inject markup here. Styled inline because the React tree isn't reachable
+// from the edge.
+const GONE_HTML = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>410 — This listing has been retired | AIKnows</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 2rem; background: Canvas; color: CanvasText;
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 32rem; }
+  .code { margin: 0; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.5; }
+  h1 { margin: 0.6rem 0 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+  p { margin: 0.75rem 0 0; opacity: 0.72; }
+  nav { margin-top: 1.75rem; display: flex; gap: 1.25rem; }
+  a { color: inherit; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="code">410 · Gone</p>
+  <h1>This listing has been retired</h1>
+  <p>The tool that lived at this address is no longer part of the catalog. Nothing moved in its place, so this page is permanently gone.</p>
+  <nav><a href="/tools">Browse current tools</a><a href="/categories">Categories</a><a href="/">Home</a></nav>
+</main>
+</body>
+</html>`;
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -66,8 +153,45 @@ export function proxy(request: NextRequest) {
     return new NextResponse("Forbidden", { status: 403 });
   }
 
-  const paginated = legacyPaginationPath(pathname, request.nextUrl.searchParams);
-  if (paginated) return NextResponse.redirect(new URL(paginated, request.url), 308);
+  const trimmed = pathname.replace(/\/+$/, "") || "/";
+
+  const paginated = legacyPaginationPath(
+    pathname,
+    request.nextUrl.searchParams,
+  );
+  if (paginated)
+    return NextResponse.redirect(new URL(paginated, request.url), 308);
+
+  // Retirement handling for /tools/<slug>. GSC counted 1,752 dead tool URLs on
+  // 2026-12-01 — 42.7% of every URL it knows about — all of them plain 404s that
+  // Google keeps re-crawling. 410 ends that: it is a permanent removal, so the
+  // URL is dropped instead of retried, and the crawl budget goes back to the 470
+  // pages still waiting to be indexed. The handful of products that survived the
+  // overhaul under a new slug get a 301 so their history carries over.
+  // Responses are CDN-cacheable: the answer only changes on deploy.
+  if (trimmed.startsWith("/tools/")) {
+    const rest = trimmed.slice("/tools/".length);
+    // Pagination lives at /tools/page/N; only single-segment paths are slugs.
+    if (rest !== "" && !rest.includes("/")) {
+      const outcome = resolveLegacy(rest);
+      if (outcome?.kind === "redirect") {
+        return NextResponse.redirect(
+          new URL(`/tools/${outcome.to}`, request.url),
+          301,
+        );
+      }
+      if (outcome?.kind === "gone") {
+        return new NextResponse(GONE_HTML, {
+          status: 410,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=3600, s-maxage=86400",
+            "x-robots-tag": "noindex",
+          },
+        });
+      }
+    }
+  }
 
   // SEO redirect: external links + GSC crawl both surface bare /<slug>
   // URLs (e.g. /lexi4-com, /100leadcom) that don't have a route — they
@@ -78,13 +202,15 @@ export function proxy(request: NextRequest) {
   // "100lead.com"). Only fires for single-segment paths; /tools/...
   // and /categories/... pass through unchanged.
   // Slugs are generated alongside the catalog by `pnpm catalog:build`.
-  const trimmed = pathname.replace(/\/+$/, "") || "/";
   if (trimmed !== "/" && !trimmed.includes("/", 1)) {
     const seg = trimmed.slice(1).toLowerCase();
     if (!ROOT_DENY.has(seg) && !seg.includes(".")) {
       const realSlug = lookupRealSlug(seg);
       if (realSlug) {
-        return NextResponse.redirect(new URL(`/tools/${realSlug}`, request.url), 301);
+        return NextResponse.redirect(
+          new URL(`/tools/${realSlug}`, request.url),
+          301,
+        );
       }
     }
   }

@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync, renameSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { readContent } from "./source";
 import { toToolSummary, toSearchText } from "../../features/catalog/query";
+import {
+  reconcileLegacy,
+  type LegacyEntry,
+} from "../../features/catalog/legacy";
 const records = readContent();
 const cards = records.map(toToolSummary);
 const search = Object.fromEntries(
@@ -29,4 +33,18 @@ writeFileSync(
   ".catalog/slugs.json",
   JSON.stringify(records.map((t) => t.slug)),
 );
-console.log(`Catalog: ${records.length} validated tools; index ${version}`);
+// Retirement list for the 2,518-URL catalog replaced in Oct 2026. Reconciled
+// against the live slugs here rather than at request time: the edge should only
+// ever hold the 410/301 answer, never the reconciliation rules.
+const legacySource: LegacyEntry = JSON.parse(
+  readFileSync("data/legacy-tools.json", "utf8"),
+);
+const legacy = reconcileLegacy(
+  legacySource,
+  records.map((t) => t.slug),
+);
+writeFileSync(".catalog/legacy.json", JSON.stringify(legacy));
+console.log(
+  `Catalog: ${records.length} validated tools; index ${version}; ` +
+    `${legacy.gone.length} retired URLs (410), ${Object.keys(legacy.redirects).length} redirects`,
+);
