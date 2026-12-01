@@ -62,13 +62,16 @@ function deriveFAQs(
   const description = tool.description?.trim();
   const pricingDetail = tool.pricing_detail?.trim();
 
-  const faqs: Faq[] = [
-    {
+  const faqs: Faq[] = [];
+  // The About section already states what the product is. Answering "What is
+  // X?" with that same sentence printed the paragraph twice on the page, so the
+  // definition question is only derived when there is no description to show.
+  if (!description)
+    faqs.push({
       question: `What is ${name}?`,
       answer:
         tagline || description || `${name} is listed under ${categoryLabel}.`,
-    },
-  ];
+    });
   if (pricingDetail)
     faqs.push({
       question: `What does ${name} cost?`,
@@ -103,6 +106,15 @@ export default async function ToolDetailPage({ params }: Props) {
     ? (tool.editorial.faqs ?? [])
     : [...deriveFAQs(tool, category, domain), ...(tool.editorial?.faqs ?? [])];
   const editorial = tool.editorial ?? null;
+  const descriptionText = tool.description?.trim() ?? "";
+  const taglineText = tool.tagline?.trim() ?? "";
+  // Most imported records reuse the tagline as the description. Rendering both
+  // printed the same sentence twice per page — under the H1 and again under
+  // "About" — so the hero tagline is dropped when it only repeats the body copy.
+  const descriptionRepeatsTagline =
+    descriptionText !== "" &&
+    taglineText !== "" &&
+    descriptionText.replace(/\s+/g, " ") === taglineText.replace(/\s+/g, " ");
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 md:py-14">
@@ -190,7 +202,7 @@ export default async function ToolDetailPage({ params }: Props) {
             </h1>
           </div>
 
-          {tool.tagline?.trim() ? (
+          {taglineText && !descriptionRepeatsTagline ? (
             <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">
               {tool.tagline}
             </p>
@@ -258,13 +270,13 @@ export default async function ToolDetailPage({ params }: Props) {
       {/* 2-col grid — article + sidebar */}
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <article className="min-w-0 space-y-12">
-          {/* About */}
+          {/* About — the description lives here once, under its own heading */}
           <section id="sec-about" className="scroll-mt-24">
             <h2 className="text-xl font-semibold tracking-[-0.02em]">
               About {tool.name}
             </h2>
             <div className="mt-4 space-y-4 text-pretty leading-7 text-foreground/90">
-              {tool.description?.trim() ? (
+              {descriptionText ? (
                 <p className="whitespace-pre-line">{tool.description}</p>
               ) : (
                 <p className="text-muted-foreground">
