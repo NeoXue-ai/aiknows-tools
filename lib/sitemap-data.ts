@@ -8,6 +8,25 @@ import { PAGE_SIZE } from "@/features/catalog/query";
 import { browsePath } from "@/features/catalog/urls";
 import { siteUrl } from "@/lib/site";
 
+/**
+ * Last-modification date for a URL, or nothing.
+ *
+ * Only real, recorded dates are used: the editorial review date from a tool
+ * guide, or a publication date where one was verified. Most imported records
+ * carry neither, and inventing a date for them would train crawlers to ignore
+ * every lastmod on the site. A missing lastmod is honest; a fabricated one is
+ * worse than none.
+ */
+function recordedDate(tool: {
+  editorial?: { guide?: { checkedAt?: string } };
+  published_at?: string | null;
+}): string | undefined {
+  const reviewed = tool.editorial?.guide?.checkedAt?.trim();
+  if (reviewed) return reviewed;
+  const published = tool.published_at?.trim();
+  return published || undefined;
+}
+
 export async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const tools = await getPublicTools();
 
@@ -23,10 +42,14 @@ export async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/contact`, priority: 0.4 },
   ];
 
-  const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => ({
-    url: `${siteUrl}/tools/${tool.slug}`,
-    priority: 0.7,
-  }));
+  const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => {
+    const lastModified = recordedDate(tool);
+    return {
+      url: `${siteUrl}/tools/${tool.slug}`,
+      priority: 0.7,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter((c) =>
     tools.some((t) => t.primary_category === c.slug),
