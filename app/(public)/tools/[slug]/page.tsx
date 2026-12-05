@@ -218,13 +218,6 @@ export default async function ToolDetailPage({ params }: Props) {
               Visit website
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <Link
-              href="/submit"
-              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Suggest an update
-              <ArrowUpRight className="h-3 w-3" />
-            </Link>
           </div>
         </div>
 

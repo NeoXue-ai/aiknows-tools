@@ -106,16 +106,6 @@ export function MobileNav() {
                   })}
                 </ul>
               </nav>
-              <div className="space-y-5 border-t border-border py-7">
-                <Link
-                  href="/submit"
-                  onClick={() => setOpen(false)}
-                  className="action-primary w-full"
-                >
-                  Submit a tool
-                  <ArrowRight aria-hidden className="h-4 w-4" />
-                </Link>
-              </div>
             </div>
           </dialog>,
           document.body,

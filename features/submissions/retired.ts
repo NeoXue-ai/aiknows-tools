@@ -1,10 +1,8 @@
-import { submissionUrl } from "./config";
 export function retiredEndpoint() {
   return Response.json(
     {
       error:
-        "This endpoint has been retired. Submit or correct a tool through the review form.",
-      submissionUrl,
+        "This endpoint has been retired and tool submissions are currently paused.",
     },
     { status: 410, headers: { "Cache-Control": "no-store" } },
   );

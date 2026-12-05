@@ -27,9 +27,6 @@ export default function NotFound() {
           <Link href="/categories" className="hover:text-foreground/80">
             Categories
           </Link>
-          <Link href="/submit" className="hover:text-foreground/80">
-            Submit
-          </Link>
         </nav>
       </div>
     </div>

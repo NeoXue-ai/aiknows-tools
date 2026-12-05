@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Pause, Clock } from "lucide-react";
+import { ArrowLeft, Pause } from "lucide-react";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getPublicTools } from "@/features/catalog/server";
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Latest AI Tools — View Unavailable",
     description:
-      "The latest AI tools view is currently unavailable. Browse the full AIKnows directory by category or task, or suggest a new tool for review.",
+      "The latest AI tools view is currently unavailable. Browse the full AIKnows directory by category or task.",
     path: "/latest",
     noIndex: true,
   }),
@@ -69,17 +69,11 @@ export default async function LatestPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Browse AI tools
           </Link>
-          <Link href="/submit" className="action-secondary">
-            <Clock className="h-3.5 w-3.5" />
-            Submit a tool for editorial review
+          <Link href="/categories" className="action-secondary">
+            Explore categories
           </Link>
         </div>
       </div>
-
-      <p className="mt-6 text-xs leading-5 text-muted-foreground">
-        New tool suggestions can be shared through our public submission
-        channel.
-      </p>
     </div>
   );
 }

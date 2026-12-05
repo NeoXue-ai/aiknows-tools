@@ -40,13 +40,11 @@ pnpm start --port 3010
 
 ## 投稿与发布
 
-当前代码仓库已经公开，投稿默认使用本仓库的工具 Issue 模板，更正使用更正 Issue 模板。也可以通过环境变量替换为公开 HTTPS 表单或邮件入口；无需恢复站内登录。外部表单的记录由编辑整理为内容 PR，或先录入工具 Issue。`hello@aiknows.tools` 继续用于一般联系。
+当前已暂停接收新工具投稿与收录更正：本仓库的 GitHub Issues 和自动投稿工作流（`Prepare accepted tool for review`）均已停用，站内 `/submit` 与 `/contact` 页面已显示暂停提示并隐藏显眼投稿入口。
 
-编辑确认工具 Issue 后，添加 `catalog:accepted` 标签。工作流会校验格式和重复记录、运行检查与生产构建，再创建内容 PR。人工审核并合并后，现有 Vercel Git 部署重新构建站点。不会自动合并、直接写主分支或在生产站点写数据库。
+如需日后恢复投稿，可在 GitHub 仓库设置中重新开启 Issues、启用 `.github/workflows/submission.yml` 工作流，并还原相关页面入口。
 
-本仓库已创建 `catalog:submission`、`catalog:correction` 和 `catalog:accepted` 标签，并允许 Actions 创建 Pull Request；默认工作流权限仍为只读，投稿工作流单独声明所需写权限。Issue 模板和工作流在默认分支生效。使用 `GITHUB_TOKEN` 创建的 PR 检查可能需要编辑在 PR 中点击 **Approve workflows to run**；投稿工作流在创建 PR 前已执行相同检查。参考 [GitHub 的工作流触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)。
-
-更正已有工具使用更正入口，由编辑修改原工具文件并提交 PR，保留 slug。
+历史投稿流程说明：编辑确认工具 Issue 后添加 `catalog:accepted` 标签，工作流会校验格式和重复记录、运行检查与生产构建并创建内容 PR；人工审核并合并后，现有 Vercel Git 部署重新构建站点。`hello@aiknows.tools` 继续用于一般联系。
 
 ## 架构与迁移
 

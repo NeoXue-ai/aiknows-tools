@@ -111,13 +111,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      <section className="site-shell py-14 sm:py-20" aria-labelledby="home-submit-title">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[24px] border border-border bg-emphasis px-7 py-9 sm:px-12 sm:py-12 md:flex-row md:items-center">
-          <div><p className="mb-3 text-xs font-medium text-emphasis-foreground">For the people building what’s next</p><h2 id="home-submit-title" className="text-2xl font-medium tracking-[-0.04em] sm:text-[32px]">Made something useful?</h2><p className="mt-3 max-w-md text-sm leading-6 text-foreground/80">Give your AI tool a place to be discovered.<br className="hidden sm:block" /> Share it with curious minds and thoughtful makers.</p></div>
-          <Link href="/submit" className="action-primary shrink-0">Submit your tool <ArrowRight aria-hidden className="h-4 w-4" /></Link>
-        </div>
-      </section>
     </div>
   );
 }

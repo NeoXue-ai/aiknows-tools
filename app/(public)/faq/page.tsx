@@ -20,29 +20,29 @@ const FAQS: Faq[] = [
       "The current guides are based on cited product information and official documentation. They describe capabilities and limitations, but do not claim that we have personally tested every tool. Use the linked sources to check details for your needs.",
   },
   {
-    question: "How do I submit a tool or directory?",
+    question: "Can I submit a tool or directory?",
     answer:
-      "Open the Submit page and follow its submission link. Include your product name, official website, category and a clear description. Suggestions enter a public review queue; submission does not guarantee inclusion.",
+      "New tool submissions are temporarily paused. Existing listings and category guides remain available to browse.",
   },
   {
     question: "Is AIKnows free to use?",
     answer:
-      "Browsing the directory and submitting a tool are free. The tools listed here have their own plans and access rules, so check each product's official website for current pricing.",
+      "Browsing the directory is free. The tools listed here have their own plans and access rules, so check each product's official website for current pricing.",
   },
   {
     question: "How are tools curated?",
     answer:
-      "We review submitted product details and category fit before adding a listing. A working official website and a clear explanation of what the tool does help us assess a suggestion. Directory order is not a product quality ranking.",
+      "Listed tools were organized by task and category using public product information. Directory order is not a product quality ranking.",
   },
   {
     question: "How often is the directory updated?",
     answer:
-      "Updates are published after review. Guides show a check date where available, and the schedule varies by tool. For current prices, features and availability, follow the official website link.",
+      "New additions and listing updates are currently paused. Guides show a check date where available. For current prices, features and availability, follow each product's official website link.",
   },
   {
-    question: "How do I correct an existing listing?",
+    question: "Can I request a correction to an existing listing?",
     answer:
-      "Use Suggest a correction on the Submit page or contact the team. Include the AIKnows listing URL, the detail that needs changing and an official source supporting the update. The team reviews corrections before publishing them.",
+      "Listing update and correction submissions are currently paused. Please check the product's official website for the most up-to-date information.",
   },
   {
     question: "What does a Verified label mean?",
@@ -57,7 +57,7 @@ const FAQS: Faq[] = [
   {
     question: "Why are some fields missing for some tools?",
     answer:
-      "Some listings have less information than others. We leave unknown details empty rather than guess them. If you have an official source for a missing detail, suggest an update.",
+      "Some listings have less information than others. We leave unknown details empty rather than guess them.",
   },
   {
     question: "How is the domain rating (DR) used?",
@@ -67,9 +67,9 @@ const FAQS: Faq[] = [
 ];
 
 export const metadata = pageMetadata({
-  title: "AI Tools Directory FAQ: Browsing & Submissions",
+  title: "AI Tools Directory FAQ",
   description:
-    "Find answers about using AIKnows, comparing AI tools, reading source-based guides, submitting a product and correcting an existing listing.",
+    "Find answers about using AIKnows, comparing AI tools, reading source-based guides, and the current status of directory submissions.",
   path: "/faq",
 });
 
@@ -84,7 +84,7 @@ export default function FaqPage() {
           Frequently Asked Questions
         </h1>
         <p className="mt-3 text-pretty leading-7 text-muted-foreground">
-          How to find a tool, understand its listing and contribute to AIKnows.
+          How to find a tool and understand its listing on AIKnows.
         </p>
       </header>
 
@@ -132,8 +132,8 @@ export default function FaqPage() {
           >
             contact page
           </Link>{" "}
-          for questions, or use the submission channel to suggest a tool or
-          correction. Include the listing or submission link so we can find it.
+          for general questions. Note that new tool submissions and listing
+          corrections are currently paused.
         </p>
       </section>
     </div>

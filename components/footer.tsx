@@ -3,7 +3,7 @@ import { Logo } from "@/components/logo";
 const COLUMNS = [
   { title: "Discover", links: [{ label: "All tools", href: "/tools" }, { label: "Categories", href: "/categories" }, { label: "Collections", href: "/collections" }] },
   { title: "Resources", links: [{ label: "About us", href: "/about" }, { label: "From the blog", href: "/blog" }, { label: "Common questions", href: "/faq" }] },
-  { title: "Contribute", links: [{ label: "Submit a tool", href: "/submit" }, { label: "Get in touch", href: "/contact" }, { label: "Listing information", href: "/pricing" }] },
+  { title: "Info", links: [{ label: "Get in touch", href: "/contact" }, { label: "Listing information", href: "/pricing" }] },
 ];
 export function Footer() {
   return <footer className="border-t border-border bg-card/30">

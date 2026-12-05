@@ -15,7 +15,6 @@ export async function GET(): Promise<Response> {
     `- [Tools](${siteUrl}/tools): browse ${tools.length.toLocaleString("en")} AI tools`,
     `- [Categories](${siteUrl}/categories): ${CATEGORIES.length} top-level categories`,
     `- [About](${siteUrl}/about): editorial methodology`,
-    `- [Submit](${siteUrl}/submit): suggest a tool or correction`,
     "",
     "## Top categories",
     ...CATEGORIES.map(

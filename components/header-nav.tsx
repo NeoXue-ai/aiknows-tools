@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Plus } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav } from "@/components/mobile-nav";
 import { cn } from "@/lib/utils";
@@ -39,14 +38,6 @@ export function HeaderNav() {
       </nav>
       <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-4">
         <ThemeToggle />
-
-        <Link
-          href="/submit"
-          className="action-primary hidden min-h-10 whitespace-nowrap px-4 text-[13px] lg:inline-flex"
-        >
-          <Plus aria-hidden className="h-3.5 w-3.5" />
-          Submit a tool
-        </Link>
         <MobileNav />
       </div>
     </div>

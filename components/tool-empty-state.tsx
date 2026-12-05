@@ -18,8 +18,8 @@ export function ToolEmptyState({
       </h3>
       <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
         {hasFilters
-          ? "Try a different search, clear a filter, or submit a tool we should add to the directory."
-          : "Try a different search, or submit a tool we should add to the directory."}
+          ? "Try a different search or clear a filter to explore more tools in the directory."
+          : "Try a different search to explore more tools in the directory."}
       </p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         {onClear && hasFilters && (
@@ -32,10 +32,10 @@ export function ToolEmptyState({
           </button>
         )}
         <Link
-          href="/submit"
+          href="/tools"
           className="action-primary group"
         >
-          Submit a tool
+          Browse all tools
           <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const description =
-  "Learn how AIKnows helps you discover AI tools, compare product information, and suggest new listings or corrections through our public review process.";
+  "Learn how AIKnows helps you discover AI tools, compare product information, and explore source-based category guides.";
 
 export const metadata = pageMetadata({
   title: "About Our AI Tools Directory",
@@ -81,26 +81,25 @@ export default function AboutPage() {
         </article>
 
         <article className="border-t border-border pt-8">
-          <p className="text-sm font-medium text-accent">03 / Contribute</p>
+          <p className="text-sm font-medium text-accent">03 / Status</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em]">
-            Help keep the directory useful.
+            Submissions are currently paused.
           </h2>
           <p className="mt-3 text-pretty leading-7 text-muted-foreground">
-            Suggest a missing AI tool or report a changed feature, broken link
-            or incorrect category. Include the official website and enough
-            detail for us to check the suggestion. You can follow the review
-            through our public submission channel.
+            New tool submissions and listing update requests are temporarily
+            paused while the directory is on hold. All existing listings and
+            guides remain available to browse.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="/submit" className="action-primary">
-              Submit an AI tool
+            <Link href="/tools" className="action-primary">
+              Browse AI tools
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex h-11 items-center gap-1.5 px-2 text-sm font-medium text-foreground transition-colors hover:text-accent"
             >
-              Suggest a correction
+              Get in touch
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
