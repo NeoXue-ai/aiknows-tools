@@ -43,3 +43,15 @@ test("sitemap lastmod only reports dates the catalog actually recorded", async (
     );
   }
 });
+
+test("sitemap excludes deep pagination routes", async () => {
+  const entries = await getSitemapEntries();
+  for (const entry of entries) {
+    const pathname = new URL(entry.url).pathname;
+    assert.doesNotMatch(
+      pathname,
+      /\/page\/\d+$/,
+      `Unexpected paginated URL in sitemap: ${pathname}`,
+    );
+  }
+});

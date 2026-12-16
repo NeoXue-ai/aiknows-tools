@@ -1,6 +1,6 @@
 {
-  "title": "AI PDF Tools for Reading, Extraction and Document Chat",
-  "description": "Explore AI PDF tools for document questions, summaries, and extraction. Compare page coverage, source references, scanned inputs, tables, and document handling.",
+  "title": "AI PDF Tools for Reading, Summary & Chat",
+  "description": "Explore AI PDF tools for document chat, summaries, and data extraction. Compare citations, OCR support, table handling, and file limits.",
   "introduction": "AI PDF tools help people work with the contents of PDF documents through questions, summaries, extraction, or navigation. The category centers on understanding and using an existing document rather than creating a new one. A PDF may contain selectable text, scanned images, tables, and complex page layouts, so support for the file format alone says little about coverage. Choose according to the document task and the evidence you need to verify the result.",
   "capabilities": [
     "Ask questions about supported uploaded documents through a conversational interface.",

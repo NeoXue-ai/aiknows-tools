@@ -1,6 +1,6 @@
 {
-  "title": "AI Summarizer Tools for Articles, Documents and Notes",
-  "description": "Compare AI summarizers for articles, reports, and notes. Assess source coverage, traceability, summary length, and how well important qualifications survive.",
+  "title": "AI Summarizers for Articles, Docs & Notes",
+  "description": "Compare AI summarizers for articles, reports, and notes. Assess source coverage, citation links, length controls, and summary accuracy.",
   "introduction": "AI summarizers shorten existing material into a form that is easier to review, share, or use in another task. The input might be an article, a report, meeting notes, or a collection of documents. The central decision is what must survive compression: conclusions, evidence, action items, or contrasting viewpoints. This category focuses on condensing supplied content; search engines find information, while writing assistants can create new text beyond the source.",
   "capabilities": [
     "Condense long passages into brief narrative summaries or structured bullet points.",

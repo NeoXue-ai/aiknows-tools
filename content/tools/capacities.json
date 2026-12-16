@@ -24,5 +24,90 @@
   "subcategory": "ai-assistant",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Object-based knowledge workspace",
+          "text": "Organizes notes into typed objects (such as People, Books, Meetings, or custom types) with structured properties, collections, and graph links."
+        },
+        {
+          "label": "Integrated AI assistant",
+          "text": "Chat across notes with @-mentions, summarize or rewrite highlighted blocks, auto-fill object properties, and analyze PDFs, images, and web links."
+        },
+        {
+          "label": "Daily notes, whiteboards, and quick capture",
+          "text": "Combine a daily calendar journal with visual whiteboards, offline desktop/mobile apps, and instant capture from WhatsApp, Telegram, or email."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Personal knowledge management",
+          "text": "Connect reading notes, research references, meeting logs, and people profiles without maintaining brittle folder trees."
+        },
+        {
+          "label": "Visual thinking and AI recall",
+          "text": "Map ideas on whiteboards and query your structured note database using natural language on Pro plans."
+        }
+      ],
+      "limitations": [
+        "The AI assistant, whiteboards, task integrations, and document analysis require a paid Capacities Pro or Believer subscription.",
+        "Object-based modeling takes brief upfront setup compared with plain markdown note apps."
+      ],
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "pricingNote": "Capacities Basic is free with unlimited objects and cross-device sync. Capacities Pro and Believer unlock the AI assistant, whiteboards, smart queries, and calendar integrations.",
+      "pricingUrl": "https://capacities.io/pricing",
+      "alternatives": [
+        {
+          "slug": "obsidian-ai",
+          "reason": "Compare for local-first Markdown vaults, graph links, and community AI plugins."
+        },
+        {
+          "slug": "notion-ai",
+          "reason": "Compare for team wikis, relational databases, and workspace-wide AI Q&A."
+        },
+        {
+          "slug": "tana-ai",
+          "reason": "Compare for supertag-based outliner databases with built-in AI voice and workflow commands."
+        },
+        {
+          "slug": "logseq",
+          "reason": "Compare for an open-source, local-first outliner focused on daily journals and backlinks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Capacities official site",
+          "url": "https://capacities.io"
+        },
+        {
+          "label": "Capacities pricing",
+          "url": "https://capacities.io/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Is the Capacities AI assistant included in the free plan?",
+        "answer": "No. Capacities Basic is free for unlimited objects and syncing, while the integrated AI assistant, whiteboards, and PDF/image analysis require Capacities Pro or Believer."
+      },
+      {
+        "question": "Does Capacities support whiteboards and databases?",
+        "answer": "Yes. Every object type acts as a structured database with properties and collections, and paid plans include visual whiteboards and smart natural-language queries."
+      }
+    ],
+    "seo": {
+      "title": "Capacities: Object Notes, AI & Alternatives",
+      "description": "Capacities organizes notes as typed objects with daily journals, whiteboards, and an integrated AI assistant. Compare Free vs Pro and alternatives."
+    }
+  }
 }

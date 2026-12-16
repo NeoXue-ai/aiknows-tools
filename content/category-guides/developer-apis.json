@@ -1,6 +1,6 @@
 {
-  "title": "Developer APIs for AI Features and App Integrations",
-  "description": "Explore developer APIs for adding AI and external services to applications. Compare endpoint behavior, documentation, access controls, reliability, and costs.",
+  "title": "Developer APIs for AI Apps & Integrations",
+  "description": "Explore developer APIs for adding AI and external services to apps. Compare endpoints, documentation, latency, access controls, and pricing.",
   "introduction": "Developer APIs provide programmable access to functionality or data that another application can use. This category covers integration choices across model access, media generation, external services, and supporting platforms. The important unit is the documented operation your software must call, not the breadth of a vendor’s interface. Choose a specialized category such as AI Text API or AI Image API when the required modality is already clear, and Developer Tools for utilities used primarily by engineers.",
   "capabilities": [
     "Call documented operations from an application using supported authentication and request formats.",

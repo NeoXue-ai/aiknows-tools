@@ -27,5 +27,88 @@
   "subcategory": "developer-tools",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Dataset labeling and Universe library",
+          "text": "Annotate images and video, apply augmentations, or start from public datasets and pre-trained models on Roboflow Universe."
+        },
+        {
+          "label": "Training and Workflows pipelines",
+          "text": "Train and fine-tune detection or segmentation models (including YOLO and SAM variants) and chain vision blocks into multi-step Workflows."
+        },
+        {
+          "label": "Cloud, edge, and self-hosted deployment",
+          "text": "Run inference through serverless APIs, cloud video streams, or export weights to deploy on local servers and edge devices."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Industrial inspection and retail analytics",
+          "text": "Build defect detection, counting, and shelf-monitoring pipelines without assembling separate annotation and serving infrastructure."
+        },
+        {
+          "label": "Rapid vision prototyping",
+          "text": "Test pre-trained Universe models and low-code Workflows before investing in custom edge deployment."
+        }
+      ],
+      "limitations": [
+        "Cloud training, hosted APIs, and continuous video streaming consume monthly or prepaid credits; projects on Universe default to public unless configured private.",
+        "Teams running specialized research architectures may prefer direct PyTorch/MLOps pipelines."
+      ],
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricingNote": "Roboflow offers a Free tier with monthly starter credits, pay-as-you-grow credit packs on Core plans, and custom Enterprise tiers. Self-hosted inference on your own hardware does not burn cloud credits.",
+      "pricingUrl": "https://roboflow.com/pricing",
+      "alternatives": [
+        {
+          "slug": "scale-ai",
+          "reason": "Compare for large-scale managed data labeling and enterprise AI evaluation pipelines."
+        },
+        {
+          "slug": "cleanlab",
+          "reason": "Compare for automated data-centric quality auditing and finding label errors in datasets."
+        },
+        {
+          "slug": "hugging-face",
+          "reason": "Compare for open-source vision and multimodal model hosting, datasets, and Spaces."
+        },
+        {
+          "slug": "wandb-weave",
+          "reason": "Compare for ML experiment tracking, model evaluation, and observability across training runs."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Roboflow official platform",
+          "url": "https://roboflow.com"
+        },
+        {
+          "label": "Roboflow pricing",
+          "url": "https://roboflow.com/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Does Roboflow charge credits for self-hosted inference?",
+        "answer": "According to Roboflow's pricing documentation, running exported models or workflows natively on your own edge devices or local servers does not consume Roboflow cloud credits."
+      },
+      {
+        "question": "Does Roboflow have a free tier?",
+        "answer": "Yes. Roboflow includes a Free tier with monthly credits, model weight downloads, and access to Roboflow Universe, with paid credit packs for larger workloads."
+      }
+    ],
+    "seo": {
+      "title": "Roboflow: Computer Vision, Pricing & Alternatives",
+      "description": "Roboflow handles computer vision dataset labeling, model training, Workflows, and cloud or edge deployment. Explore credit pricing and alternatives."
+    }
+  }
 }

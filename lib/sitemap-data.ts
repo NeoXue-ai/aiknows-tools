@@ -4,8 +4,6 @@ import {
   getPublicTools,
 } from "@/features/catalog/server";
 import { CATEGORIES } from "@/lib/seo/tool-schema";
-import { PAGE_SIZE } from "@/features/catalog/query";
-import { browsePath } from "@/features/catalog/urls";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -65,25 +63,8 @@ export async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-  const paginationRoutes: MetadataRoute.Sitemap = [];
-  const lists = [
-    { path: "/tools", count: tools.length },
-    ...CATEGORIES.map((c) => ({
-      path: `/categories/${c.slug}`,
-      count: tools.filter((t) => t.primary_category === c.slug).length,
-    })),
-    ...subs.map((s) => ({ path: `/categories/${s.slug}`, count: s.count })),
-  ];
-  for (const list of lists)
-    for (let page = 2; page <= Math.ceil(list.count / PAGE_SIZE); page++)
-      paginationRoutes.push({
-        url: `${siteUrl}${browsePath(list.path, page)}`,
-      });
-  return [
-    ...staticRoutes,
-    ...toolRoutes,
-    ...categoryRoutes,
-    ...subRoutes,
-    ...paginationRoutes,
-  ];
+  // Deep paginated archive slices (/tools/page/N, /categories/*/page/N) are
+  // intentionally omitted from the sitemap and marked noindex, follow so crawl
+  // budget stays concentrated on canonical tool and category landing pages.
+  return [...staticRoutes, ...toolRoutes, ...categoryRoutes, ...subRoutes];
 }

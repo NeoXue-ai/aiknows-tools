@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
           })),
         ),
       ),
+      { source: "/trending", destination: "/tools", permanent: true },
       { source: "/login", destination: "/submit", permanent: true },
       { source: "/admin/:path*", destination: "/submit", permanent: true },
     ];
@@ -39,6 +40,15 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/screenshots/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

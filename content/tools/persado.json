@@ -27,5 +27,81 @@
   "subcategory": "ai-marketing",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Motivation AI language optimization",
+          "text": "Generates and ranks marketing copy variants trained on historical enterprise consumer response and conversion data."
+        },
+        {
+          "label": "Predictive performance scoring",
+          "text": "Scores email subject lines, push notifications, SMS, web banners, and ad copy before launch to highlight higher-converting phrasing."
+        },
+        {
+          "label": "Brand voice and regulatory guardrails",
+          "text": "Enforces company tone guidelines and checks copy against regulated-industry compliance requirements in banking, retail, and healthcare."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Enterprise campaign lift",
+          "text": "Optimize email, SMS, and web conversion messaging across customer segments at enterprise scale."
+        },
+        {
+          "label": "Regulated marketing review",
+          "text": "Speed up copy iteration for financial services and healthcare teams that require strict legal and compliance checks."
+        }
+      ],
+      "limitations": [
+        "Built primarily for large enterprise marketing teams with custom sales-led contracts rather than small self-serve budgets.",
+        "Requires historical campaign integration or channel setup to get full predictive value."
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "pricingNote": "Persado core enterprise deployments are quote-based via sales depending on channels, data volume, and compliance setup.",
+      "pricingUrl": "https://www.persado.com",
+      "alternatives": [
+        {
+          "slug": "writer",
+          "reason": "Compare for enterprise generative AI with brand style guides, governance, and broader content workflows."
+        },
+        {
+          "slug": "jasper",
+          "reason": "Compare for self-serve marketing team copywriting, brand voices, and multi-channel campaigns."
+        },
+        {
+          "slug": "copy-ai",
+          "reason": "Compare for go-to-market AI workflows across sales outreach and marketing copy."
+        },
+        {
+          "slug": "unbounce-ai",
+          "reason": "Compare for landing-page conversion optimization and AI traffic routing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Persado official platform",
+          "url": "https://www.persado.com"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "How is Persado different from general AI writing tools?",
+        "answer": "Persado focuses specifically on marketing language trained on enterprise campaign response and conversion data, pairing copy generation with predictive scoring and regulatory compliance guardrails."
+      },
+      {
+        "question": "Which channels does Persado support?",
+        "answer": "Persado optimizes marketing copy across email, web banners, landing pages, SMS, push notifications, and paid social campaigns."
+      }
+    ],
+    "seo": {
+      "title": "Persado: Motivation AI Copy & Alternatives",
+      "description": "Persado is an enterprise Motivation AI platform for predictive marketing copy optimization and compliance guardrails. Explore features and alternatives."
+    }
+  }
 }

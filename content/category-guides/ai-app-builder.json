@@ -1,6 +1,6 @@
 {
-  "title": "AI App Builders for Prototypes and Working Applications",
-  "description": "Explore AI app builders for prototypes and working applications. Compare source ownership, data handling, deployment choices, and support for ongoing changes.",
+  "title": "AI App Builders for Prototypes & Web Apps",
+  "description": "Explore AI app builders for prototypes and working apps. Compare code ownership, data handling, deployment choices, and ongoing edit support.",
   "introduction": "AI app builders turn descriptions, examples, or guided inputs into application interfaces and functionality. The scope varies from a visual prototype to a connected application with data and user accounts. Define the result you need before choosing: demonstrating an idea is different from operating software for real customers. This category centers on application creation, while website builders focus on pages and coding assistants support more direct work within an existing codebase.",
   "capabilities": [
     "Turn a product brief into an initial application structure and interface.",

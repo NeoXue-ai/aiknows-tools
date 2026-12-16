@@ -1,8 +1,8 @@
 {
   "slug": "cognlay",
   "name": "Cognlay",
-  "tagline": "Cognlay is an adaptive, governed AI SDR platform for B2B teams",
-  "description": "Cognlay is an adaptive, governed AI SDR platform for B2B teams. It replaces the patchwork of lead tools, enrichment workflows, routing spreadsheets, and rigid sequencers with one intelligent outbound engine. Teams define their target persona and campaign goal, and Cognlay helps source leads, enrich accounts, draft adaptive sequences, classify replies, route warm conversations, protect sender health, and learn from campaign outcomes. Unlike traditional sequencers, Cognlay does not push every pros",
+  "tagline": "Cognlay is an adaptive, governed AI SDR platform for B2B outbound teams.",
+  "description": "Cognlay is an adaptive, governed AI SDR platform for B2B teams. It consolidates lead sourcing, account enrichment, adaptive outreach sequences, reply classification, conversation routing, and sender-health protection into a single outbound workflow.",
   "url": "https://cognlay.com",
   "logo_url": "https://www.google.com/s2/favicons?domain=cognlay.com&sz=64",
   "screenshot_url": "/screenshots/cognlay.webp",

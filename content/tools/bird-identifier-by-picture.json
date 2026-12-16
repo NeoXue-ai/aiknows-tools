@@ -1,8 +1,8 @@
 {
   "slug": "bird-identifier-by-picture",
   "name": "Bird Identifier by Picture",
-  "tagline": "Upload a photo to instantly identify bird species with AI-powered recognition,identify bird from photo online.Get detailed information about habitat,…",
-  "description": "Upload a photo to instantly identify bird species with AI-powered recognition,identify bird from photo online.Get detailed information about habitat, behavior, and bird calls.",
+  "tagline": "Upload a photo to identify bird species online with habitat, behavior, and bird call details.",
+  "description": "Upload a photo to identify bird species with AI-powered recognition online, with details on habitat, behavior, and bird calls.",
   "url": "https://birdfinder.app/",
   "logo_url": "https://www.google.com/s2/favicons?domain=birdfinder.app&sz=64",
   "screenshot_url": "/screenshots/bird-identifier-by-picture.webp",

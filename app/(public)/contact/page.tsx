@@ -3,9 +3,9 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { contactEmail } from "@/features/submissions/config";
 
 export const metadata = pageMetadata({
-  title: "Contact Our AI Tools Directory Team",
+  title: "Contact the AIKnows Directory Team",
   description:
-    "Contact AIKnows for general questions about the directory. New tool submissions and listing update requests are currently paused.",
+    "Contact the AIKnows team for general questions, feedback, or partnership inquiries. Existing directory listings remain open and free to browse.",
   path: "/contact",
 });
 

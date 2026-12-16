@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo/metadata";
+import { pageMetadata, siteUrl } from "@/lib/seo/metadata";
+import { breadcrumbJsonLd } from "@/lib/seo/tool-schema";
 import Link from "next/link";
 
 type Faq = { question: string; answer: string };
@@ -67,15 +68,40 @@ const FAQS: Faq[] = [
 ];
 
 export const metadata = pageMetadata({
-  title: "AI Tools Directory FAQ",
+  title: "AI Tools Directory FAQ & Methodology",
   description:
-    "Find answers about using AIKnows, comparing AI tools, reading source-based guides, and the current status of directory submissions.",
+    "Answers on using AIKnows, comparing AI tools, reading source-backed guides, understanding DR and pricing labels, and directory status.",
   path: "/faq",
 });
 
 export default function FaqPage() {
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "AI Tools Directory FAQ & Methodology",
+    description:
+      "Answers on using AIKnows, comparing AI tools, reading source-backed guides, understanding DR and pricing labels, and directory status.",
+    url: `${siteUrl}/faq`,
+  };
+  const breadcrumb = breadcrumbJsonLd(
+    [{ label: "Home", href: "/" }, { label: "FAQ" }],
+    siteUrl,
+  );
+
   return (
     <div className="mx-auto w-full max-w-[768px] px-5 py-12 sm:px-8 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webPageJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="mb-10">
         <p className="text-sm font-medium text-accent">
           Frequently asked questions

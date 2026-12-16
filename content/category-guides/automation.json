@@ -1,6 +1,6 @@
 {
-  "title": "Automation Tools for App Connections and Routine Work",
-  "description": "Explore automation tools for connecting applications and recurring processes. Compare triggers, integration depth, error handling, permissions, and maintenance.",
+  "title": "AI Automation Tools for Connected Workflows",
+  "description": "Explore automation tools for connecting apps and recurring tasks. Compare triggers, integrations, error handling, permissions, and pricing.",
   "introduction": "Automation tools connect events and actions so routine work can proceed without someone repeating each step manually. A workflow might move a record, create a task, or notify an owner when a defined condition is met. This category emphasizes configured processes and integrations rather than open-ended delegation to an agent. The most useful choice depends on the systems involved, the exceptions that occur, and who will maintain the workflow after its initial setup.",
   "capabilities": [
     "Start workflows from supported events, schedules, or manually initiated triggers.",

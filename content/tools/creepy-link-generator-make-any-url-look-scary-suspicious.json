@@ -1,8 +1,8 @@
 {
   "slug": "creepy-link-generator-make-any-url-look-scary-suspicious",
   "name": "Creepy Link Generator — Make Any URL Look Scary & Suspicious",
-  "tagline": "Creepy Link Generator — Make Any URL Look Scary & Suspicious Transform any boring URL into a terrifyingly suspicious-looking link",
-  "description": "Creepy Link Generator — Make Any URL Look Scary & Suspicious Transform any boring URL into a terrifyingly suspicious-looking link. Perfect for pranking friends, Discord chaos, Halloween fun, and security awareness training. 100% safe. Zero signup. What is a Creepy Link? A creepy link is a URL that looks terrifyingly suspicious — like it leads to malware, ransomware, or government surveillance — but safely redirects to whatever destination you choose. The appearance is all fake. The redirect is 1",
+  "tagline": "Turn any URL into a spooky-looking prank link that safely redirects to your chosen destination.",
+  "description": "Creepy Link Generator transforms ordinary URLs into suspicious-looking novelty links that safely redirect to any destination you choose, with no signup required. It is used for harmless pranks, Halloween themes, and security awareness demonstrations.",
   "url": "https://creepylink.org",
   "logo_url": "https://www.google.com/s2/favicons?domain=creepylink.org&sz=64",
   "screenshot_url": "/screenshots/creepy-link-generator-make-any-url-look-scary-suspicious.webp",
@@ -14,5 +14,11 @@
   "subcategory": "ai-ad-creative",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "seo": {
+      "title": "Creepy Link Generator: Safe Prank URL Maker",
+      "description": "Creepy Link Generator turns any link into a suspicious-looking prank URL that safely redirects to your chosen destination with no signup required."
+    }
+  }
 }

@@ -276,9 +276,9 @@ function isBotUa(ua: string): boolean {
   return false;
 }
 
-// Keep generated catalog assets out of request processing.
+// Keep generated catalog and crawl discovery assets out of request processing.
 export const config = {
   matcher: [
-    "/((?!catalog/|_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|css|js|map)).*)",
+    "/((?!catalog/|_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|llms(?:-full)?\\.txt|8f4c2a9e7b1d4f60a3e5c8b2d9f1a704\\.txt|.*\\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|css|js|map)).*)",
   ],
 };

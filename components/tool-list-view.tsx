@@ -59,18 +59,26 @@ export function ToolListView({ tools }: { tools: ToolSummary[] }) {
               </div>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               <span>{categoryName(tool.primary_category)}</span>
               {tool.pricing_detail && (
                 <>
                   <span aria-hidden>·</span>
-                  <span>Pricing details available</span>
+                  <span
+                    className={
+                      tool.pricing_detail === "Free"
+                        ? "rounded-full bg-emphasis px-2 py-0.5 text-[11px] font-medium text-emphasis-foreground"
+                        : "rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground"
+                    }
+                  >
+                    {tool.pricing_detail}
+                  </span>
                 </>
               )}
               {tool.source && (
                 <>
                   <span aria-hidden>·</span>
-                  <span>Source available</span>
+                  <span>Source recorded</span>
                 </>
               )}
             </div>

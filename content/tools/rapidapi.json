@@ -23,5 +23,11 @@
   "subcategory": "developer-apis",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "seo": {
+      "title": "RapidAPI: API Hub, Keys, Testing & Alternatives",
+      "description": "RapidAPI is an API marketplace for discovering, testing, and managing third-party APIs with one key and dashboard. Explore developer alternatives."
+    }
+  }
 }

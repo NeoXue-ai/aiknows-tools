@@ -1,6 +1,6 @@
 {
-  "title": "AI 3D Model Generators for Editable Asset Workflows",
-  "description": "Compare AI 3D model generators for creating assets from prompts or references. Evaluate geometry, textures, export compatibility, and downstream cleanup needs.",
+  "title": "AI 3D Model Generators for Editable 3D Assets",
+  "description": "Compare AI 3D model generators for turning prompts or references into 3D assets. Evaluate geometry, textures, export formats, and cleanup needs.",
   "introduction": "AI 3D model generators turn prompts or visual references into three-dimensional assets for further production. A useful result depends on its destination: a concept preview, an interactive scene, an animation project, or a physical fabrication workflow may require different properties. This category covers the broader generation process. Image to 3D Model narrows the starting point to photographs or illustrations, while image generation produces a flat visual rather than an editable 3D asset.",
   "capabilities": [
     "Generate three-dimensional asset candidates from supported text descriptions or visual references.",

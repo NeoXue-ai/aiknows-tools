@@ -1,6 +1,6 @@
 {
   "title": "AI Code and Development Tools for Software Teams",
-  "description": "Find AI coding and development tools for implementation, review, APIs, and application building. Compare repository fit, control, testing, and delivery needs.",
+  "description": "Find AI coding and development tools for writing code, reviews, APIs, and app delivery. Compare repository support, testing, and controls.",
   "introduction": "Code and development tools help teams turn software requirements into working, maintainable systems. This hub includes coding assistants, review tools, application builders, developer utilities, and model APIs. The right starting point depends on whether you need help inside an existing repository, a foundation for a new app, or an AI capability embedded in your own product. Generating code is one stage of delivery; integration, testing, deployment, and ownership still shape the choice.",
   "capabilities": [
     "Draft functions and changes using instructions and existing repository context.",

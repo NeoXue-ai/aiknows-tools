@@ -5,19 +5,25 @@ import { CatalogFallback } from "@/features/catalog/components/catalog-fallback"
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { ToolDiscovery } from "@/components/tool-discovery";
-import { directoryItemListJsonLd } from "@/lib/seo/tool-schema";
+import {
+  breadcrumbJsonLd,
+  directoryItemListJsonLd,
+} from "@/lib/seo/tool-schema";
 import { getCatalogPage, getCatalogVersion } from "@/features/catalog/server";
 import { siteUrl } from "@/lib/site";
 
 export function toolDirectoryMetadata(page = 1) {
   return pageMetadata({
     title:
-      page > 1 ? `AI Tools Directory — Page ${page}` : "AI Tools Directory",
+      page > 1
+        ? `Browse AI Tools — Page ${page}`
+        : "Browse All AI Tools — Search & Filter Directory",
     description:
       page > 1
-        ? `Browse page ${page} of the AIKnows directory. Explore more AI tools for writing, design, coding and research, with product details and official website links.`
-        : "Explore AI tools for writing, design, coding and research. Browse by task and compare product features, pricing options and official websites.",
+        ? `Browse page ${page} of the AIKnows directory. Explore more AI tools with pricing models, alternatives, and official website links.`
+        : "Search and filter the complete AIKnows catalog by category, task, or name. Compare pricing models, similar alternatives, and official links.",
     path: browsePath("/tools", page),
+    noIndex: page > 1,
   });
 }
 
@@ -32,12 +38,22 @@ export default async function ToolsIndexPage({ page = 1 }: { page?: number }) {
     name: heading,
     description: sub,
   });
+  const breadcrumb = breadcrumbJsonLd(
+    [{ label: "Home", href: "/" }, { label: heading }],
+    siteUrl,
+  );
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
         }}
       />
       <header className="mb-10 max-w-3xl">
@@ -49,6 +65,10 @@ export default async function ToolsIndexPage({ page = 1 }: { page?: number }) {
           {sub}
         </p>
       </header>
+
+      <h2 className="sr-only">
+        Browse {initialPage.total.toLocaleString()} AI tools
+      </h2>
 
       <Suspense
         fallback={<CatalogFallback page={initialPage} basePath="/tools" />}

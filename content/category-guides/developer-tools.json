@@ -1,6 +1,6 @@
 {
   "title": "Developer Tools for Coding and Software Delivery",
-  "description": "Explore developer tools for coding, debugging, reviewing changes, and maintaining software. Compare workflow fit, environment support, integrations, and control.",
+  "description": "Explore developer tools for coding, debugging, testing, and shipping software. Compare IDE support, CI integrations, pricing, and controls.",
   "introduction": "Developer tools support the practical work of building and maintaining software. This category includes utilities that assist with coding, debugging, testing, review, and project operations, rather than a single programming task. Some tools work inside an editor; others run in a terminal, browser, or hosted environment. Start with the development bottleneck you want to address. Dedicated model endpoints belong in Developer APIs, while AI Code Generator focuses more specifically on producing or completing code.",
   "capabilities": [
     "Assist development work within supported editors, terminals, repositories, or hosted project environments.",

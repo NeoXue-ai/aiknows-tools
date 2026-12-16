@@ -13,10 +13,11 @@ const tool: Tool = {
   primary_category: "writing-content",
   subcategory: "ai-writer",
   sub: "AI Writer",
+  pricing_detail: null,
   editorial: undefined,
 };
 const summary =
-  "Explore Atlas in the AI Writer category on AIKnows, with product information, related tools and a link to the official website.";
+  "Atlas in AI Writer on AIKnows. Compare similar alternatives, review key details, and visit the official website.";
 
 test("unreviewed source prose cannot control search metadata", () => {
   for (const text of [
@@ -35,7 +36,7 @@ test("unreviewed source prose cannot control search metadata", () => {
     "Our tool is highly accurate and better than other platforms.",
   ]) {
     const row = { ...tool, tagline: text, description: text };
-    assert.equal(buildTitle(row), "Atlas — AI Writer");
+    assert.equal(buildTitle(row), "Atlas — AI Writer & Alternatives");
     assert.equal(deriveMetaDescription(row), summary);
   }
 });
@@ -46,16 +47,16 @@ test("metadata preserves genuine version names and canonical task labels", () =>
     name: "Atlas 2",
     tagline: "Create 3D assets for B2B demos.",
   };
-  assert.equal(buildTitle(row), "Atlas 2 — AI Writer");
+  assert.equal(buildTitle(row), "Atlas 2 — AI Writer & Alternatives");
   assert.match(deriveMetaDescription(row), /Atlas 2/);
   const model = { ...tool, name: "Mochi 1" };
-  assert.equal(buildTitle(model), "Mochi 1 — AI Writer");
+  assert.equal(buildTitle(model), "Mochi 1 — AI Writer & Alternatives");
 });
 
 test("obvious promotional tails are removed without shortening real names", () => {
   assert.equal(
     buildTitle({ ...tool, name: "Atlas — The World's Best AI Writing Tool" }),
-    "Atlas — AI Writer",
+    "Atlas — AI Writer & Alternatives",
   );
 });
 

@@ -1,6 +1,6 @@
 {
-  "title": "Tool Directories for Discovery and Focused Shortlists",
-  "description": "Explore directories of tools, prompts, and resources, with guidance on category fit, listing freshness, evidence, and building a useful evaluation shortlist.",
+  "title": "AI Tool Directories for Discovery & Lists",
+  "description": "Explore directories of AI tools, prompts, and software resources. Compare category depth, listing freshness, and curation quality.",
   "introduction": "Directories organize tools, prompts, services, or other resources so people can discover options without beginning every search from scratch. This category focuses on navigation and comparison starting points, rather than the software that completes the underlying task. A useful directory helps narrow the field and points toward original sources. Treat a listing as an introduction, then verify current features, availability, and terms before deciding that a product fits your workflow.",
   "capabilities": [
     "Browse resources through categories, filters, or other supported discovery paths.",

@@ -135,7 +135,7 @@
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans; scroll-padding-top: 6rem; }
   body { @apply bg-background text-foreground; }
-  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   ::selection { background: var(--emphasis); color: var(--emphasis-foreground); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }

@@ -1,6 +1,6 @@
 {
-  "title": "Monitoring Tools for Uptime, Performance, and Incidents",
-  "description": "Compare monitoring tools for uptime, application performance, and operational signals, with guidance on coverage, useful alerts, investigation, and ownership.",
+  "title": "Monitoring Tools for Uptime & Performance",
+  "description": "Compare monitoring tools for uptime, application performance, and incident alerts. Review coverage, integrations, root-cause tools, and pricing.",
   "introduction": "Monitoring tools help teams notice changes in systems and understand whether those changes require action. The category includes uptime checks, application performance, infrastructure signals, and other operational observation. It differs from project tracking, which organizes planned work, and from analytics aimed mainly at business trends. Begin with the service or process you need to protect, then decide which signals, alerts, and investigation tools can help the responsible team respond.",
   "capabilities": [
     "Observe selected services and components through the signals a product supports.",

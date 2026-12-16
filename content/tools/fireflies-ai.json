@@ -25,5 +25,87 @@
   "subcategory": "ai-note-taker",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Automated call capture and transcription",
+          "text": "Records and transcribes Zoom, Google Meet, Microsoft Teams, Webex calls, and uploaded audio files across 100+ languages."
+        },
+        {
+          "label": "AI meeting summaries and AskFred",
+          "text": "Generates action items, topic trackers, soundbite clips, and lets you ask questions across past meeting transcripts."
+        },
+        {
+          "label": "CRM and workspace integrations",
+          "text": "Logs meeting notes and follow-ups automatically into Salesforce, HubSpot, Slack, Notion, Asana, and Zapier workflows."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Sales and customer discovery calls",
+          "text": "Capture full call transcripts, extract objections or next steps, and sync call summaries straight into CRM records."
+        },
+        {
+          "label": "Remote team documentation",
+          "text": "Keep searchable meeting archives with timestamped highlights so teammates can catch up asynchronously."
+        }
+      ],
+      "limitations": [
+        "Free tier limits team storage and AI summary credits; video capture and CRM automation require paid tiers.",
+        "Joining calls as a visible bot participant may require host permission or policy review in client meetings."
+      ],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricingNote": "Fireflies.ai offers a Free plan with limited storage plus paid Pro, Business, and Enterprise per-seat tiers (with annual discounts) and optional AI credit add-ons.",
+      "pricingUrl": "https://fireflies.ai/pricing",
+      "alternatives": [
+        {
+          "slug": "otter-ai",
+          "reason": "Compare for real-time live meeting transcription, collaborative highlighting, and mobile voice notes."
+        },
+        {
+          "slug": "fathom",
+          "reason": "Compare for fast Zoom, Meet, and Teams call summaries with a generous free recording tier."
+        },
+        {
+          "slug": "tldv",
+          "reason": "Compare for video-first meeting clips, multi-meeting insights, and sales/product research workflows."
+        },
+        {
+          "slug": "fellow-ai",
+          "reason": "Compare for structured collaborative meeting agendas paired with AI notes and action-item tracking."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Fireflies.ai official site",
+          "url": "https://fireflies.ai"
+        },
+        {
+          "label": "Fireflies.ai pricing",
+          "url": "https://fireflies.ai/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Which video call platforms work with Fireflies.ai?",
+        "answer": "Fireflies.ai integrates with Zoom, Google Meet, Microsoft Teams, Webex, dialers, and also transcribes uploaded MP3, WAV, or M4A audio files."
+      },
+      {
+        "question": "What is included in the Fireflies.ai free plan?",
+        "answer": "The Free plan supports transcription across 100+ languages with limited team storage and starter AI summary credits; Pro and Business tiers expand storage, downloads, video capture, and CRM integrations."
+      }
+    ],
+    "seo": {
+      "title": "Fireflies.ai: AI Meeting Notes & Alternatives",
+      "description": "Fireflies.ai records, transcribes, and summarizes Zoom, Meet, and Teams calls with AskFred Q&A and CRM sync. Explore Free vs Pro and alternatives."
+    }
+  }
 }

@@ -4,7 +4,11 @@ import { CATEGORIES, subBySlug } from "./taxonomy";
 // Prefer concise reviewed titles. Genuine long product names remain intact;
 // this preference is not a search-engine character limit.
 const TITLE_BUDGET = 60;
+const BRAND_SUFFIX_LENGTH = " | AIKnows".length;
+const ALTERNATIVES_TITLE_BUDGET = TITLE_BUDGET - BRAND_SUFFIX_LENGTH;
 const TITLE_SEP = " — ";
+const ALTERNATIVES_SUFFIX = " & Alternatives";
+const CANONICAL_PRICING = new Set(["Free", "Freemium", "Paid"]);
 const EMOJI_RE =
   /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}]/gu;
 const NAME_SPLIT_RE = /^(.+?)(?:\s*[—–-]\s+|\s*\|\s+|\s*:\s+|\s*,\s+)(.+)$/;
@@ -13,7 +17,7 @@ const NAME_SPLIT_RE = /^(.+?)(?:\s*[—–-]\s+|\s*\|\s+|\s*:\s+|\s*,\s+)(.+)$/;
 const PROMOTIONAL_TAIL_RE =
   /\b(?:best|fastest|leading|largest|biggest|most|dominant|unlimited|trusted|ultimate|guaranteed)\b|#\s*1|world['’]s\s+(?:first|only)|\b\d[\d,.]*\s*(?:million|billion|users|contacts|seconds|%)\b/i;
 
-function cleanText(input: string): string {
+export function cleanText(input: string): string {
   return input
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -53,6 +57,11 @@ function taxonomyHint(tool: Tool): string {
   );
 }
 
+function canonicalPricing(tool: Tool): string | null {
+  const value = tool.pricing_detail?.trim();
+  return value && CANONICAL_PRICING.has(value) ? value : null;
+}
+
 export function buildTitle(tool: Tool): string {
   if (tool.editorial?.seo) return tool.editorial.seo.title.trim();
   const name = productName(tool);
@@ -65,12 +74,22 @@ export function buildTitle(tool: Tool): string {
     name.length + TITLE_SEP.length >= TITLE_BUDGET
   )
     return name;
-  return name.toLowerCase() === task.toLowerCase()
-    ? name
-    : `${name}${TITLE_SEP}${task}`;
+  const base =
+    name.toLowerCase() === task.toLowerCase()
+      ? name
+      : `${name}${TITLE_SEP}${task}`;
+  if (task.includes("&")) return base;
+  const withAlternatives = `${base}${ALTERNATIVES_SUFFIX}`;
+  return withAlternatives.length <= ALTERNATIVES_TITLE_BUDGET
+    ? withAlternatives
+    : base;
 }
 
 export function deriveMetaDescription(tool: Tool): string {
   if (tool.editorial?.seo) return tool.editorial.seo.description.trim();
-  return `Explore ${productName(tool)} in the ${taxonomyHint(tool)} category on AIKnows, with product information, related tools and a link to the official website.`;
+  const name = productName(tool);
+  const task = taxonomyHint(tool);
+  const pricing = canonicalPricing(tool);
+  const lead = pricing ? `${name} (${pricing})` : name;
+  return `${lead} in ${task} on AIKnows. Compare similar alternatives, review key details, and visit the official website.`;
 }

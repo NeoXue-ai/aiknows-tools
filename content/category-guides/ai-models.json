@@ -1,6 +1,6 @@
 {
-  "title": "AI Models for Application Development and Evaluation",
-  "description": "Explore AI models for text, images, and other supported inputs and outputs. Compare task fit, model documentation, deployment requirements, and license terms.",
+  "title": "AI Models for App Development & Evaluation",
+  "description": "Explore AI models for text, image, audio, and multimodal tasks. Compare capabilities, model docs, deployment needs, and licensing terms.",
   "introduction": "AI models are the underlying systems used to interpret inputs or produce outputs in applications. This category includes model resources rather than only finished chat interfaces or task-specific editors. Entries may differ in supported modalities, deployment options, and access to model files. Start with a well-defined task and representative evaluation material. Developer APIs is more relevant when choosing a hosted integration, while AI Chatbot focuses on an end-user conversational experience built around one or more models.",
   "capabilities": [
     "Process the input and output types documented for the specific model and release.",

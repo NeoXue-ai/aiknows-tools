@@ -27,5 +27,85 @@
   "subcategory": "ai-graphic-design",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Sketch-to-render conversion",
+          "text": "Turn hand-drawn architectural sketches, CAD views, or 3D wireframes into photorealistic exterior and interior concept renders."
+        },
+        {
+          "label": "Interior remodeling and style transfer",
+          "text": "Restyle empty or furnished rooms with different materials, lighting, and aesthetics while preserving structural geometry."
+        },
+        {
+          "label": "Localized editing, upscaling, and video",
+          "text": "Refine regions with inpainting/outpainting, upscale concept images to HD, and convert renders into short fly-through video clips."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Architecture and interior concept reviews",
+          "text": "Explore multiple material and lighting directions from one base sketch for fast client presentations."
+        },
+        {
+          "label": "Product and staging visualization",
+          "text": "Produce rapid product concept renders and virtual room staging without waiting for traditional offline 3D render passes."
+        }
+      ],
+      "limitations": [
+        "Credit-based coin consumption varies by model and resolution; free tier outputs are limited and restricted to non-commercial use.",
+        "AI concept renders still require CAD/BIM validation before technical construction documentation."
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "pricingNote": "PromeAI uses a freemium coin-based model with a Free tier for testing and paid Base, Standard, Pro, and Ultimate plans unlocking commercial rights and higher monthly credits.",
+      "pricingUrl": "https://www.promeai.pro/pricing",
+      "alternatives": [
+        {
+          "slug": "krea-ai",
+          "reason": "Compare for real-time AI canvas generation, style control, and high-res image enhancement."
+        },
+        {
+          "slug": "midjourney",
+          "reason": "Compare for high-aesthetic architectural moodboards and visual concept exploration."
+        },
+        {
+          "slug": "freepik-ai",
+          "reason": "Compare for an all-in-one browser suite of image generation, upscaling, and stock design assets."
+        },
+        {
+          "slug": "flux",
+          "reason": "Compare for prompt-accurate image generation models available across multiple creative tools."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PromeAI official site",
+          "url": "https://www.promeai.pro"
+        },
+        {
+          "label": "PromeAI pricing plans",
+          "url": "https://www.promeai.pro/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Can PromeAI render SketchUp, Rhino, or hand-drawn architectural sketches?",
+        "answer": "Yes. PromeAI Sketch Rendering accepts hand sketches, CAD screenshots, and 3D wireframe exports to generate stylized or photorealistic renders while keeping key lines intact."
+      },
+      {
+        "question": "Does the PromeAI free plan allow commercial use?",
+        "answer": "No. The free coin allowance is intended for personal testing; commercial usage rights are included on Standard and higher paid plans."
+      }
+    ],
+    "seo": {
+      "title": "PromeAI: Sketch-to-Render, Pricing & Alternatives",
+      "description": "PromeAI turns architectural sketches, CAD views, and room photos into photorealistic renders and videos. Compare coin-based plans and alternatives."
+    }
+  }
 }

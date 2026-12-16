@@ -30,12 +30,26 @@ export function toolJsonLd({ tool, categoryName, siteUrl }: ToolJsonLdInput) {
   ].filter((os) =>
     platforms.some((platform) => new RegExp(`\\b${os}\\b`).test(platform)),
   );
+  const pageUrl = `${siteUrl.replace(/\/$/, "")}/tools/${tool.slug}`;
+  const imageUrl = tool.screenshot_url
+    ? tool.screenshot_url.startsWith("http")
+      ? tool.screenshot_url
+      : `${siteUrl.replace(/\/$/, "")}${tool.screenshot_url}`
+    : undefined;
+  const reviewedAt = tool.editorial?.guide?.checkedAt?.trim();
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "@id": `${siteUrl}/tools/${tool.slug}#software`,
+    "@id": `${pageUrl}#software`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
     name: tool.name,
     url: tool.url,
+    sameAs: tool.url,
+    ...(imageUrl ? { image: imageUrl } : {}),
+    ...(reviewedAt ? { dateModified: reviewedAt } : {}),
     applicationCategory:
       categories[tool.primary_category] ?? "UtilitiesApplication",
     ...(operatingSystems.length

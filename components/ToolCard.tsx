@@ -97,17 +97,29 @@ export function ToolCard({
         </p>
 
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/70 pt-3">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="text-muted-foreground">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="truncate text-muted-foreground">
               {categoryName(tool.primary_category)}
             </span>
+            {tool.pricing_detail && (
+              <span
+                className={cn(
+                  "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium",
+                  tool.pricing_detail === "Free"
+                    ? "bg-emphasis text-emphasis-foreground"
+                    : "bg-secondary text-secondary-foreground",
+                )}
+              >
+                {tool.pricing_detail}
+              </span>
+            )}
           </div>
           <a
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${tool.name} website`}
-            className="relative z-20 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-accent transition-colors hover:bg-accent/8"
+            className="relative z-20 inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-accent transition-colors hover:bg-accent/8"
           >
             Visit
             <ArrowUpRight className="h-3 w-3 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />

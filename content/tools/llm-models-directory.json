@@ -1,8 +1,8 @@
 {
   "slug": "llm-models-directory",
   "name": "LLM Models Directory",
-  "tagline": "AI Models Directory - Explore and compare AI models and their benchmarks",
-  "description": "AI Models Directory - Explore and compare AI models and their benchmarks",
+  "tagline": "AI Models Directory helps you explore and compare AI models and their benchmarks.",
+  "description": "AI Models Directory helps you explore and compare AI models and their benchmarks in one searchable reference.",
   "url": "https://llm-models.org",
   "logo_url": "https://www.google.com/s2/favicons?domain=llm-models.org&sz=64",
   "screenshot_url": "/screenshots/llm-models-directory.webp",

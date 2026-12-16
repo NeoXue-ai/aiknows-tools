@@ -1,12 +1,16 @@
 import { ToolGuideSections } from "@/features/catalog/components/tool-guide";
 import { relatedTools } from "@/features/catalog/related";
-import { buildTitle, deriveMetaDescription } from "@/features/catalog/seo";
+import {
+  buildTitle,
+  cleanText,
+  deriveMetaDescription,
+} from "@/features/catalog/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { pageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ExternalLink, Check, Minus } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { BreadcrumbNav } from "@/components/breadcrumb-nav";
 import { ToolLogo } from "@/components/tool-logo";
 import {
@@ -39,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: buildTitle(tool),
     description: deriveMetaDescription(tool),
     path: `/tools/${slug}`,
+    useRouteImage: true,
   });
 }
 
@@ -52,10 +57,23 @@ function extractDomain(url: string): string | null {
 
 type Faq = { question: string; answer: string };
 
+function summarizePeer(tool: Tool): string | null {
+  const raw = tool.editorial?.seo?.description || tool.tagline || tool.description;
+  if (!raw) return null;
+  const text = cleanText(raw);
+  if (!text) return null;
+  const firstSentence = text.match(/^.+?[.!?](?=\s|$)/);
+  if (firstSentence && firstSentence[0].length <= 180) return firstSentence[0];
+  if (text.length <= 165) return text;
+  const clipped = text.slice(0, 160).replace(/\s+\S*$/, "").replace(/[,:;—–-]+$/, "");
+  return clipped ? `${clipped}.` : null;
+}
+
 function deriveFAQs(
   tool: Tool,
   categoryLabel: string,
   domain: string | null,
+  alternatives: Tool[],
 ): Faq[] {
   const name = tool.name;
   const tagline = tool.tagline?.trim();
@@ -77,6 +95,16 @@ function deriveFAQs(
       question: `What does ${name} cost?`,
       answer: `The recorded pricing model is ${pricingDetail}. Check the official website for current plans, free limits and billing terms.`,
     });
+  if (alternatives.length > 0) {
+    const names = alternatives
+      .slice(0, 4)
+      .map((item) => item.name)
+      .join(", ");
+    faqs.push({
+      question: `What are the alternatives to ${name}?`,
+      answer: `Similar ${tool.sub ?? categoryLabel} options on AIKnows include ${names}. Compare their overviews, recorded pricing models, and official links in the alternatives section above.`,
+    });
+  }
   faqs.push({
     question: `Where can I use ${name}?`,
     answer: `Visit ${domain || tool.url} using the official website link on this page. Check its supported platforms and access requirements before signing up.`,
@@ -96,15 +124,21 @@ export default async function ToolDetailPage({ params }: Props) {
   const toolJsonLdBlock = toolJsonLd({ tool, categoryName: category, siteUrl });
   const breadcrumbJsonLdBlock = breadcrumbJsonLd(
     [
-      { label: "All tools", href: "/tools" },
+      { label: "Home", href: "/" },
       { label: category, href: `/categories/${tool.primary_category}` },
+      ...(tool.sub && tool.subcategory
+        ? [{ label: tool.sub, href: `/categories/${tool.subcategory}` }]
+        : []),
       { label: tool.name },
     ],
     siteUrl,
   );
   const faqs = tool.editorial?.guide
     ? (tool.editorial.faqs ?? [])
-    : [...deriveFAQs(tool, category, domain), ...(tool.editorial?.faqs ?? [])];
+    : [
+        ...deriveFAQs(tool, category, domain, related),
+        ...(tool.editorial?.faqs ?? []),
+      ];
   const editorial = tool.editorial ?? null;
   const descriptionText = tool.description?.trim() ?? "";
   const taglineText = tool.tagline?.trim() ?? "";
@@ -344,71 +378,53 @@ export default async function ToolDetailPage({ params }: Props) {
             </section>
           )}
 
-          {/* Recorded fields — compact 2-col grid */}
-          <section id="sec-fields" className="scroll-mt-24">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-semibold tracking-[-0.02em]">
-                Listing information
-              </h2>
-              <span className="text-xs text-muted-foreground">
-                {
-                  [
-                    tool.is_featured && "feature",
-                    tool.is_verified && "verify",
-                    tool.tagline && "tagline",
-                    tool.description && "description",
-                    tool.tags.length > 0 && "tags",
-                    tool.source && "source",
-                    tool.pricing_detail && "pricing detail",
-                    typeof tool.dr === "number" && "DR",
-                    tool.screenshot_url && "screenshot",
-                    tool.logo_url && "logo",
-                  ].filter(Boolean).length
-                }{" "}
-                of 10 details available
-              </span>
-            </div>
-            <dl className="mt-4 grid grid-cols-1 gap-x-8 border-y border-border sm:grid-cols-2">
-              <FieldRow label="Tagline" recorded={!!tool.tagline?.trim()} />
-              <FieldRow
-                label="Description"
-                recorded={!!tool.description?.trim()}
-              />
-              <FieldRow
-                label="Pricing detail"
-                recorded={!!tool.pricing_detail?.trim()}
-              />
-              <FieldRow
-                label="Tags"
-                recorded={tool.tags.length > 0}
-                value={
-                  tool.tags.length > 0
-                    ? `${tool.tags.length} recorded`
-                    : undefined
-                }
-              />
-              <FieldRow label="Source" recorded={!!tool.source} />
-              <FieldRow
-                label="Domain rating"
-                recorded={typeof tool.dr === "number"}
-                value={
-                  typeof tool.dr === "number" ? `DR ${tool.dr}` : undefined
-                }
-              />
-              <FieldRow label="Logo" recorded={!!tool.logo_url} />
-              <FieldRow
-                label="Verification"
-                recorded={tool.is_verified}
-                value={tool.is_verified ? "Reviewed" : undefined}
-              />
-              <FieldRow
-                label="Editorial feature"
-                recorded={tool.is_featured}
-                value={tool.is_featured ? "Featured" : undefined}
-              />
-              <FieldRow label="Screenshot" recorded={!!tool.screenshot_url} />
-            </dl>
-          </section>
+          {/* Alternatives — rendered for non-guide pages using task-matched peers */}
+          {!editorial?.guide && related.length > 0 && (
+            <section id="sec-alternatives" className="scroll-mt-24">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <h2 className="text-xl font-semibold tracking-[-0.02em]">
+                  Alternatives to {tool.name}
+                </h2>
+                <Link
+                  href={`/categories/${tool.subcategory ?? tool.primary_category}`}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+                >
+                  Browse all {tool.sub ?? category}
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Compare similar {tool.sub ?? category} tools listed on AIKnows.
+              </p>
+              <ul className="mt-4 divide-y divide-border border-y border-border">
+                {related.slice(0, 6).map((peer) => {
+                  const summary = summarizePeer(peer);
+                  return (
+                    <li key={peer.slug} className="py-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <Link
+                          href={`/tools/${peer.slug}`}
+                          className="font-medium text-accent hover:underline"
+                        >
+                          {peer.name} →
+                        </Link>
+                        {peer.pricing_detail && (
+                          <span className="rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-xs text-muted-foreground">
+                            {peer.pricing_detail}
+                          </span>
+                        )}
+                      </div>
+                      {summary && (
+                        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                          {summary}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {/* FAQs */}
           <section id="sec-faq" className="scroll-mt-24">
@@ -454,6 +470,9 @@ export default async function ToolDetailPage({ params }: Props) {
               )}
               <SidebarField label="Category" value={category} />
               {tool.sub && <SidebarField label="Sub" value={tool.sub} />}
+              {tool.pricing_detail && (
+                <SidebarField label="Pricing" value={tool.pricing_detail} />
+              )}
               {tool.is_verified && (
                 <SidebarField label="Verification" value="Reviewed" />
               )}
@@ -538,37 +557,6 @@ export default async function ToolDetailPage({ params }: Props) {
           )}
         </aside>
       </div>
-    </div>
-  );
-}
-
-function FieldRow({
-  label,
-  recorded,
-  value,
-}: {
-  label: string;
-  recorded: boolean;
-  value?: string;
-}) {
-  return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-border py-2.5 last:border-b-0">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="flex min-w-0 items-baseline gap-1.5 text-right text-sm">
-        {recorded ? (
-          <>
-            <Check className="h-3 w-3 shrink-0 text-accent" />
-            <span className="truncate text-foreground">
-              {value ?? "Recorded"}
-            </span>
-          </>
-        ) : (
-          <>
-            <Minus className="h-3 w-3 shrink-0 text-muted-foreground/40" />
-            <span className="text-muted-foreground">Not recorded</span>
-          </>
-        )}
-      </dd>
     </div>
   );
 }

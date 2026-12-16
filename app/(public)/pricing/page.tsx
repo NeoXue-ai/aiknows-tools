@@ -5,9 +5,9 @@ import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
-  title: "Directory Listing Information",
+  title: "Free Directory Access & Listing Details",
   description:
-    "Browsing AIKnows is free. Learn what a directory listing includes. New tool submissions and review requests are currently paused.",
+    "Browsing AIKnows is completely free. See what each AI tool listing includes and check current status for new tool submissions and reviews.",
   path: "/pricing",
 });
 

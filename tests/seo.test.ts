@@ -16,6 +16,7 @@ const metadataTool: Tool = {
   primary_category: "writing-content",
   subcategory: "ai-writer",
   sub: "AI Writer",
+  pricing_detail: null,
   editorial: undefined,
 };
 
@@ -43,10 +44,21 @@ test("editorial SEO descriptions take precedence over scraped product copy", () 
 });
 
 test("unreviewed metadata uses the recorded task rather than scraped prose", () => {
-  assert.equal(buildTitle(metadataTool), "Atlas — AI Writer");
+  assert.equal(buildTitle(metadataTool), "Atlas — AI Writer & Alternatives");
   assert.equal(
     deriveMetaDescription(metadataTool),
-    "Explore Atlas in the AI Writer category on AIKnows, with product information, related tools and a link to the official website.",
+    "Atlas in AI Writer on AIKnows. Compare similar alternatives, review key details, and visit the official website.",
+  );
+  assert.equal(
+    deriveMetaDescription({ ...metadataTool, pricing_detail: "Freemium" }),
+    "Atlas (Freemium) in AI Writer on AIKnows. Compare similar alternatives, review key details, and visit the official website.",
+  );
+  assert.equal(
+    deriveMetaDescription({
+      ...metadataTool,
+      pricing_detail: "Best cheap deal $9/mo!",
+    }),
+    "Atlas in AI Writer on AIKnows. Compare similar alternatives, review key details, and visit the official website.",
   );
 });
 
@@ -77,7 +89,7 @@ test("unknown source and presentation labels do not replace the recorded categor
 test("legacy product names are cleaned of encoded markup before metadata", () => {
   assert.equal(
     buildTitle({ ...metadataTool, name: "Atl&#x61;s <b>2</b>" }),
-    "Atlas 2 — AI Writer",
+    "Atlas 2 — AI Writer & Alternatives",
   );
 });
 

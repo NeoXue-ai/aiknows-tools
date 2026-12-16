@@ -41,147 +41,147 @@ export const ROUTES: Route[] = [
   {
     slug: "research-a-market",
     title: "Research a market",
-    short: "Research and synthesis records grouped for orientation work.",
+    short: "Cited AI search, synthesis, and market-intelligence workflows.",
     steps: [
       {
         index: 1,
         title: "Map the field",
         description:
-          "Recorded research and data tools. Open the linked view to see the same record set after refresh.",
+          "Start with research and synthesis tools to gather primary sources, papers, and competitive context.",
         filters: { category: "research-data" },
-        href: "/tools?category=research-data&view=list",
+        href: "/categories/research-data",
       },
       {
         index: 2,
-        title: "Audit the ledgers",
+        title: "Compare analytics and alternatives",
         description:
-          "Read the Evidence Ledger sidebar on each record to confirm what is filed versus missing.",
-        filters: {},
-        href: "/tools?view=list",
+          "Review pricing models, recorded details, and similar alternatives on each listing before shortlisting.",
+        filters: { category: "business-analytics" },
+        href: "/categories/business-analytics",
       },
     ],
   },
   {
     slug: "build-a-first-version",
     title: "Build a first version",
-    short: "Code, dev-tooling, and infrastructure records grouped by where you are in the stack.",
+    short: "AI code editors, app builders, APIs, and automated QA testing.",
     steps: [
       {
         index: 1,
-        title: "Start in the index",
+        title: "Pick a coding workflow",
         description:
-          "Recorded code and development tools, by primary category.",
+          "Browse AI code editors, app builders, and developer APIs to accelerate prototyping and implementation.",
         filters: { category: "code-development" },
-        href: "/tools?category=code-development&view=list",
+        href: "/categories/code-development",
       },
       {
         index: 2,
-        title: "Confirm source and evidence",
+        title: "Compare developer tools",
         description:
-          "Open each record and read the Evidence Ledger to verify source and recorded fields.",
+          "Check supported platforms, pricing models, and alternatives inside the Developer Tools buying guide.",
         filters: { category: "code-development" },
-        href: "/tools?category=code-development&view=list",
+        href: "/categories/developer-tools",
       },
       {
         index: 3,
-        title: "Cross-check same-category records",
+        title: "Automate repeatable tasks",
         description:
-          "Open a record and read the Evidence Ledger sidebar before adopting any tool into a stack.",
-        filters: {},
-        href: "/tools?view=list",
+          "Connect your build with workflow automation and daily productivity tools before launch.",
+        filters: { category: "productivity" },
+        href: "/categories/productivity",
       },
     ],
   },
   {
     slug: "explain-the-product",
     title: "Explain the product",
-    short: "Writing, content, and explanation records grouped for product-facing work.",
+    short: "Drafting, product positioning, SEO research, and launch copy.",
     steps: [
       {
         index: 1,
-        title: "Open writing & content",
+        title: "Draft product copy",
         description:
-          "Recorded writing and content tools, ordered alphabetically.",
+          "Explore writing and content assistants to structure landing pages, docs, and onboarding guides.",
         filters: { category: "writing-content" },
-        href: "/tools?category=writing-content&view=list&sort=name",
+        href: "/categories/writing-content",
       },
       {
         index: 2,
-        title: "Cross-check SEO & marketing",
+        title: "Refine search and messaging",
         description:
-          "Same methodology applied to records filed under seo-marketing.",
+          "Compare SEO and marketing tools for keyword research, campaign analytics, and copy optimization.",
         filters: { category: "seo-marketing" },
-        href: "/tools?category=seo-marketing&view=list",
+        href: "/categories/seo-marketing",
       },
       {
         index: 3,
-        title: "Read the ledger",
+        title: "Compare alternatives side by side",
         description:
-          "Evidence sidebar tells you whether source and recorded verification are on file.",
+          "Open any tool page to compare recorded pricing models, guides, and official websites.",
         filters: {},
-        href: "/tools?view=list",
+        href: "/tools",
       },
     ],
   },
   {
     slug: "shape-the-interface",
     title: "Shape the interface",
-    short: "Image, video, and design records grouped for interface and visual work.",
+    short: "UI wireframing, visual assets, video demos, and photo editing.",
     steps: [
       {
         index: 1,
-        title: "Image and video records",
+        title: "Generate and polish visuals",
         description:
-          "Recorded image and video tools, ordered alphabetically.",
+          "Explore image generation, graphic design, photo editing, and video demo tools in one category.",
         filters: { category: "image-video" },
-        href: "/tools?category=image-video&view=list&sort=name",
+        href: "/categories/image-video",
       },
       {
         index: 2,
-        title: "Cross-check productivity",
+        title: "Explore graphic and UI design",
         description:
-          "Same methodology applied to records filed under productivity & automation.",
-        filters: { category: "productivity" },
-        href: "/tools?category=productivity&view=list",
+          "Compare wireframing, layout, and brand-asset tools in the AI Graphic Design guide.",
+        filters: { category: "image-video" },
+        href: "/categories/ai-graphic-design",
       },
       {
         index: 3,
-        title: "Audit the ledger",
+        title: "Streamline creative handoffs",
         description:
-          "Each record page surfaces the Evidence Ledger; nothing else is editorial signal.",
-        filters: {},
-        href: "/tools?view=list",
+          "Pair design tools with notes, planning, and collaboration workflows in Productivity.",
+        filters: { category: "productivity" },
+        href: "/categories/productivity",
       },
     ],
   },
   {
     slug: "plan-distribution",
     title: "Plan distribution",
-    short: "SEO and marketing records grouped for distribution and growth work.",
+    short: "SEO research, media monitoring, social scheduling, and sales.",
     steps: [
       {
         index: 1,
-        title: "SEO and marketing",
+        title: "Audit channels and keywords",
         description:
-          "Recorded SEO and marketing records, ordered alphabetically.",
+          "Browse SEO, link management, social monitoring, and campaign marketing tools.",
         filters: { category: "seo-marketing" },
-        href: "/tools?category=seo-marketing&view=list&sort=name",
+        href: "/categories/seo-marketing",
       },
       {
         index: 2,
-        title: "Productivity cross-check",
+        title: "Connect outreach and CRM",
         description:
-          "Some distribution work borrows from productivity records.",
-        filters: { category: "productivity" },
-        href: "/tools?category=productivity&view=list",
+          "Explore sales prospecting, email, and customer-support tools to convert early interest.",
+        filters: { category: "ecommerce-sales" },
+        href: "/categories/ecommerce-sales",
       },
       {
         index: 3,
-        title: "Read the ledger",
+        title: "Review full directory",
         description:
-          "Each record's Evidence Ledger tells you what is recorded. No more, no less.",
+          "Filter all listed tools by category or keyword to fill remaining gaps in your launch stack.",
         filters: {},
-        href: "/tools?view=list",
+        href: "/search",
       },
     ],
   },

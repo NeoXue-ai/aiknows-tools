@@ -1,6 +1,6 @@
 {
-  "title": "Chatbot Builders for Support and Guided Conversations",
-  "description": "Explore chatbot builders for configuring conversations, knowledge sources, and handoffs. Compare channels, testing controls, integrations, and maintenance needs.",
+  "title": "AI Chatbot Builders for Support & Workflows",
+  "description": "Explore chatbot builders for support flows, knowledge bases, and live handoffs. Compare channels, integrations, testing, and pricing models.",
   "introduction": "Chatbot platforms help teams build and operate conversational experiences for a defined audience. They may combine scripted paths, supplied knowledge, model-generated replies, and connections to business systems. This category emphasizes configuring the conversation and managing its operation. AI Chatbot is a broader destination for conversational assistants themselves, while Customer Support includes the wider ticketing, routing, and service workflow around customer questions. Start with the questions and actions the bot should reliably handle.",
   "capabilities": [
     "Configure conversation behavior using supported instructions, flows, knowledge sources, or response rules.",

@@ -1,14 +1,15 @@
 import { siteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { breadcrumbJsonLd } from "@/lib/seo/tool-schema";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ExploreByGoal } from "@/components/explore-by-goal";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata = pageMetadata({
-  title: "AI Tool Collections by Task & Workflow",
+  title: "Curated AI Tool Collections by Workflow",
   description:
-    "Explore AI tool collections for creative work, coding, research and everyday tasks. Follow a workflow to find related tools in the AIKnows directory.",
+    "Follow curated AI tool collections grouped by real workflows—writing, visual creation, coding, research, and daily productivity—on AIKnows.",
   path: "/collections",
 });
 
@@ -16,17 +17,27 @@ export default function CollectionsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "AI Tool Collections by Task & Workflow",
+    name: "Curated AI Tool Collections by Workflow",
     description:
-      "Explore AI tool collections for creative work, coding, research and everyday tasks. Follow a workflow to find related tools in the AIKnows directory.",
+      "Follow curated AI tool collections grouped by real workflows—writing, visual creation, coding, research, and daily productivity—on AIKnows.",
     url: `${siteUrl}/collections`,
   };
+  const breadcrumb = breadcrumbJsonLd(
+    [{ label: "Home", href: "/" }, { label: "Collections" }],
+    siteUrl,
+  );
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
         }}
       />
       <header className="mb-10 max-w-3xl">

@@ -25,5 +25,99 @@
   "subcategory": "ai-analytics",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Media monitoring and real-time alerts",
+          "text": "Tracks online news, print, broadcast, podcasts, blogs, and social channels with instant email, SMS, mobile, Slack, or Teams alerts for brand mentions and spikes."
+        },
+        {
+          "label": "Customizable analytics dashboards",
+          "text": "Combines earned, owned, and paid media metrics into pre-built or drag-and-drop dashboards for share of voice, sentiment shifts, and competitive benchmarking."
+        },
+        {
+          "label": "Consumer insights and trend tracking",
+          "text": "Uses AI analysis across cross-channel conversations to surface emerging industry storylines, audience segments, and shifting brand perception."
+        },
+        {
+          "label": "PR database and influencer tools",
+          "text": "Includes a global journalist database, press distribution workflows, and influencer discovery modules."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "PR crisis monitoring",
+          "text": "Spot breaking news mentions and sudden sentiment swings early so communications teams can respond and measure coverage."
+        },
+        {
+          "label": "Marketing and brand intelligence",
+          "text": "Benchmark share of voice against competitors, track campaign reach, and turn social conversations into ongoing consumer insights."
+        }
+      ],
+      "limitations": [
+        "Annual custom contracts only; Meltwater does not publish self-serve monthly list pricing.",
+        "Modules such as Consumer Insights, Influencer Marketing, and Podcast Monitoring are scoped as add-ons depending on tier and volume."
+      ],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricingNote": "Meltwater uses custom annual subscriptions scoped by tier (Essentials, Suite, Enterprise), modules, data volume, and seats. Request a quote on the official pricing page.",
+      "pricingUrl": "https://www.meltwater.com/en/pricing",
+      "alternatives": [
+        {
+          "slug": "brandwatch",
+          "reason": "Compare for deep social listening, consumer intelligence, and enterprise sentiment analytics."
+        },
+        {
+          "slug": "talkwalker",
+          "reason": "Compare for global media monitoring, visual brand detection, and trend forecasting."
+        },
+        {
+          "slug": "sprout-social",
+          "reason": "Compare if your team prioritizes day-to-day social publishing and engagement alongside listening."
+        },
+        {
+          "slug": "sprinklr",
+          "reason": "Compare for large-enterprise unified customer experience, social care, and brand monitoring."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Meltwater official platform overview",
+          "url": "https://www.meltwater.com"
+        },
+        {
+          "label": "Meltwater pricing and plans",
+          "url": "https://www.meltwater.com/en/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "What analytics dashboards are available in Meltwater?",
+        "answer": "Meltwater offers pre-built and customizable drag-and-drop dashboards covering earned, owned, and paid media, including sentiment analysis, share of voice, campaign reach, and competitive benchmarking."
+      },
+      {
+        "question": "Does Meltwater provide real-time alerts for breaking news mentions?",
+        "answer": "Yes. Teams can configure real-time alerts for keyword spikes, brand mentions, or crisis events delivered via email, SMS, mobile push notifications, Slack, or Microsoft Teams."
+      },
+      {
+        "question": "Can Meltwater help track emerging industry trends and consumer insights?",
+        "answer": "Yes. Meltwater analyzes cross-channel news, blogs, forums, and social conversations with AI to surface emerging industry storylines, shifting consumer sentiment, and audience insights."
+      },
+      {
+        "question": "How is Meltwater priced?",
+        "answer": "Meltwater sells custom annual contracts rather than fixed self-serve plans. Pricing depends on the selected modules, monitored data volume, integrations, and team seats."
+      }
+    ],
+    "seo": {
+      "title": "Meltwater: Media Dashboards, Alerts & Alternatives",
+      "description": "Meltwater tracks news, social media, and podcasts with real-time alerts, analytics dashboards, and consumer insights. Explore features and alternatives."
+    }
+  }
 }

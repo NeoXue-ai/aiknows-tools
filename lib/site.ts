@@ -1,9 +1,9 @@
 // In production set NEXT_PUBLIC_SITE_URL in Vercel (Project → Settings →
-// Environment Variables). The default is the Vercel production hostname so
-// build-time artifacts (sitemap.xml entries, robots.txt Sitemap directive)
-// stay correct even when the env var is missing.
+// Environment Variables). Default to the canonical production custom domain so
+// build-time artifacts (sitemap.xml, robots.txt, canonicals, llms.txt) stay
+// accurate even if the env var is omitted.
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://aiknows-tools.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://aiknows.tools";
 export const siteUrl = rawSiteUrl.replace(/\s+/g, "").replace(/\/+$/, "");
 
 export const siteName = "AIKnows";

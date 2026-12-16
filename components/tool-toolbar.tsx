@@ -191,7 +191,7 @@ function SearchControl({
         onBlur={() => setFocused(false)}
         placeholder="Search tools, workflows or use cases..."
         aria-label="Search AI tools"
-        className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-sm"
       />
       {q ? (
         <button

@@ -1,6 +1,6 @@
 {
   "title": "Product Building Tools from Discovery to Release",
-  "description": "Explore product-building tools for discovery, prototyping, implementation, and release, with guidance on user needs, maintainability, feedback, and ownership.",
+  "description": "Explore product-building tools for discovery, prototyping, and launch. Compare workflow fit, maintainability, user feedback, and ownership.",
   "introduction": "Product-building tools support the path from an idea to something people can use and a team can maintain. This category spans discovery, prototypes, implementation aids, collaboration, and release workflows. It is broader than generating an app or website in one session. Start with the uncertainty you need to resolve, then choose a tool that helps answer it without hiding the work still needed for usability, operation, feedback, and future changes.",
   "capabilities": [
     "Capture a user problem and turn assumptions into reviewable product requirements.",

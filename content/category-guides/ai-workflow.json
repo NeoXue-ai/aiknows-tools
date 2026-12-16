@@ -1,5 +1,5 @@
 {
-  "title": "AI Workflow Tools for Connected, Reviewable Processes",
+  "title": "AI Workflow Tools for Automated Processes",
   "description": "Compare AI workflow tools for connected tasks and document pipelines, with guidance on inputs, branching, human review, failure handling, and maintenance.",
   "introduction": "AI workflow tools connect several steps into a repeatable process, adding model-based interpretation or generation where it is useful. A workflow might collect a document, extract information, prepare a draft, request approval, and update another system. This category focuses on the sequence and its handoffs rather than a single assistant conversation. Distinguish fixed rules from AI decisions, and make clear which steps suggest work and which actually execute it.",
   "capabilities": [

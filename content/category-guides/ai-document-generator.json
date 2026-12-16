@@ -1,6 +1,6 @@
 {
-  "title": "AI Document Generators for Structured Business Files",
-  "description": "Compare AI document generators for reports, proposals, and reusable business files. Review source handling, template control, collaboration, and export fidelity.",
+  "title": "AI Document Generators for Business Files",
+  "description": "Compare AI document generators for reports, proposals, and business files. Review templates, source handling, collaboration, and export fidelity.",
   "introduction": "AI document generators help assemble structured files from prompts, source material, forms, or templates. The result may be a report, proposal, internal guide, or another document that needs consistent organization and formatting. This category focuses on creating a deliverable file, rather than only drafting paragraphs in a chat. Choose AI PDF for reading or extracting existing PDFs, and AI Presentation Maker when the information should be delivered as a sequence of slides.",
   "capabilities": [
     "Create document drafts from supplied briefs, structured inputs, and supported reference files.",

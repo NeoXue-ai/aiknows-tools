@@ -1,6 +1,6 @@
 {
-  "title": "AI Business Analytics Tools for Operational Decisions",
-  "description": "Compare business analytics tools for exploring metrics, building reports, and supporting operational decisions. Assess data access, definitions, and review controls.",
+  "title": "AI Business Analytics for Reports & Metrics",
+  "description": "Compare business analytics tools for exploring metrics, building dashboards, and guiding decisions. Assess data connectors and governance.",
   "introduction": "Business analytics tools help teams turn operational records into reports, explanations, and decisions. Products in this hub may connect to business systems, explore tables, summarize performance, or present dashboards. Their usefulness depends on the underlying data and the questions being asked. This category focuses on interpreting business activity; general research discovery belongs in Research and Data, while campaign-specific measurement has a closer home in AI Analytics within SEO and Marketing.",
   "capabilities": [
     "Connect business records from supported systems for recurring analysis and reporting.",

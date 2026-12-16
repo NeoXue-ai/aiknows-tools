@@ -1,8 +1,8 @@
 {
   "slug": "draw-a-fish",
   "name": "Draw a Fish",
-  "tagline": "Interactive Digital Aquarium Experience [Draw a Fish](https://drawafish.live) is an interactive web-based platform that allows users to bring their…",
-  "description": "Interactive Digital Aquarium Experience [Draw a Fish](https://drawafish.live) is an interactive web-based platform that allows users to bring their artistic creations to life in a shared digital environment. By utilizing real-time drawing tools, users can sketch unique aquatic creatures and watch them join a global tank where they interact with other users' designs. The platform features a sophisticated on-device fish detector that provides immediate feedback. As you use the various brushes and ",
+  "tagline": "Draw a Fish is an interactive web-based aquarium where your sketched fish join a shared digital tank.",
+  "description": "Draw a Fish is an interactive web-based platform where users sketch aquatic creatures and release them into a shared digital aquarium alongside other users' drawings. It includes real-time drawing brushes and an on-device fish detector that gives immediate feedback as you draw.",
   "url": "https://drawafish.live",
   "logo_url": "https://www.google.com/s2/favicons?domain=drawafish.live&sz=64",
   "screenshot_url": "/screenshots/draw-a-fish.webp",

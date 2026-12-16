@@ -23,5 +23,94 @@
   "subcategory": "developer-tools",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Visual AI assertions",
+          "text": "Validates rendered UI screens with adaptive match levels (Strict, Layout, Content, Exact) to catch real visual bugs without noisy pixel-diff false positives."
+        },
+        {
+          "label": "Ultrafast Test Grid",
+          "text": "Captures application DOM state once and renders visual checks concurrently across browsers, viewports, and mobile devices in the cloud."
+        },
+        {
+          "label": "30+ framework SDKs",
+          "text": "Eyes SDK plugs into existing Playwright, Cypress, Selenium, WebdriverIO, Appium, Storybook, and Figma workflows."
+        },
+        {
+          "label": "Automated maintenance and WCAG checks",
+          "text": "Groups related visual diffs for single-click baseline updates and flags contrast and accessibility regressions automatically."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Cross-browser regression testing",
+          "text": "Catch broken layouts, overlapping elements, and responsive regressions in CI/CD before releases ship."
+        },
+        {
+          "label": "Design system and Storybook QA",
+          "text": "Verify component libraries and Figma implementations consistently across themes, locales, and screen widths."
+        }
+      ],
+      "limitations": [
+        "Commercial plans are priced for professional QA teams on annual commitments metered by monthly visual checkpoints.",
+        "Adds an external visual baseline review step to CI workflows that teams need to keep curated as UI designs evolve."
+      ],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricingNote": "Applitools offers a free trial and annual paid tiers metered by monthly visual checkpoints with unlimited users. Check the official pricing page for current Starter, Professional, and Enterprise options.",
+      "pricingUrl": "https://applitools.com/pricing",
+      "alternatives": [
+        {
+          "slug": "browserstack-test-companion",
+          "reason": "Compare for real-device browser testing combined with AI-assisted test generation and debugging."
+        },
+        {
+          "slug": "mabl",
+          "reason": "Compare for low-code end-to-end automated testing with auto-healing functional and visual checks."
+        },
+        {
+          "slug": "testim",
+          "reason": "Compare for AI-stabilized functional UI test automation integrated into CI pipelines."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Applitools Eyes overview",
+          "url": "https://applitools.com"
+        },
+        {
+          "label": "Applitools pricing",
+          "url": "https://applitools.com/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Which testing frameworks does Applitools Eyes support?",
+        "answer": "Applitools provides SDKs for Playwright, Cypress, Selenium, WebdriverIO, Puppeteer, Appium for native iOS and Android apps, as well as Storybook and Figma integrations."
+      },
+      {
+        "question": "How is Applitools different from pixel-by-pixel screenshot testing?",
+        "answer": "Instead of flagging every sub-pixel rendering shift, Applitools Visual AI evaluates layout structure and visible content to highlight regressions a human user would actually notice."
+      },
+      {
+        "question": "Does Applitools offer a free trial?",
+        "answer": "Yes. Applitools provides a trial option on applitools.com before committing to an annual Starter, Professional, or Enterprise checkpoint plan."
+      }
+    ],
+    "seo": {
+      "title": "Applitools Eyes: Visual AI Testing & Alternatives",
+      "description": "Applitools Eyes automates cross-browser visual UI testing for Playwright, Cypress, Selenium, and Appium. Explore features, pricing, and alternatives."
+    }
+  }
 }

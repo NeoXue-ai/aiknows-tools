@@ -29,7 +29,7 @@ export function categoryPageMetadata({
     title,
     description,
     path: browsePath(`/categories/${slug}`, page),
-    noIndex: count === 0,
+    noIndex: count === 0 || page > 1,
   });
 }
 

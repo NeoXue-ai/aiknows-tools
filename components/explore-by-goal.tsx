@@ -23,10 +23,14 @@ export function ExploreByGoal({ className }: { className?: string }) {
     <div className={cn("space-y-10", className)}>
       <ol className="border-y border-border">
         {ROUTES.map((route, routeIdx) => (
-          <li key={route.slug} className="border-b border-border last:border-b-0">
-            <header className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-3 py-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                Route / {String(routeIdx + 1).padStart(2, "0")}
+          <li
+            key={route.slug}
+            id={route.slug}
+            className="scroll-mt-24 border-b border-border last:border-b-0"
+          >
+            <header className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 py-6">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+                Route {String(routeIdx + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
                 <h2 className="text-balance text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
@@ -70,9 +74,7 @@ export function ExploreByGoal({ className }: { className?: string }) {
       </ol>
 
       <p className="text-xs leading-5 text-muted-foreground">
-        Routes are version-controlled. Current config v{ROUTE_VERSION}. Each step links to a reproducible{" "}
-        <code className="font-mono text-foreground">/tools</code> query that yields the same record set after refresh
-        or share.
+        Each step links directly to the corresponding category guide or catalog view so you can compare pricing models and alternatives at every stage.
       </p>
     </div>
   );

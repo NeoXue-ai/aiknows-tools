@@ -7,13 +7,14 @@ import {
 } from "@/features/catalog/server";
 import { subsForLegacy } from "@/lib/subcategories";
 import { siteUrl } from "@/lib/site";
+import { breadcrumbJsonLd } from "@/lib/seo/tool-schema";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMetadata({
-  title: "AI Tool Categories for Work & Creativity",
+  title: "AI Tool Categories & Task Buying Guides",
   description:
-    "Browse AI tools by category and task, from writing and image generation to coding, video and research. Explore the AIKnows directory to find your next tool.",
+    "Browse 8 AI categories and 59 task buying guides on AIKnows—from image and video generators to AI writers, coding assistants, and analytics.",
   path: "/categories",
 });
 
@@ -73,12 +74,23 @@ export default async function CategoriesIndexPage() {
     ]),
   };
 
+  const breadcrumb = breadcrumbJsonLd(
+    [{ label: "Home", href: "/" }, { label: "Categories" }],
+    siteUrl,
+  );
+
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
         }}
       />
 

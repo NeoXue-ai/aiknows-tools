@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageTransition } from "@/components/page-transition";
 import { siteUrl, siteName, siteTitle, siteDescription } from "@/lib/site";
+import { contactEmail } from "@/features/submissions/config";
 import "./globals.css";
 
 const organizationJsonLd = {
@@ -14,8 +15,16 @@ const organizationJsonLd = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: siteName,
+  alternateName: ["aiknows.tools", "AI Knows"],
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
+  email: contactEmail,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: contactEmail,
+    url: `${siteUrl}/contact`,
+  },
   description: siteDescription,
 };
 

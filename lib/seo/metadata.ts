@@ -8,6 +8,12 @@ export interface PageMetadataInput {
   description?: string;
   path: string;
   image?: string;
+  /**
+   * Set true on routes that provide their own file-based `opengraph-image.tsx`
+   * (such as `/` and `/tools/[slug]`) so Next.js injects the route-specific
+   * image instead of falling back to the global `/opengraph-image`.
+   */
+  useRouteImage?: boolean;
   noIndex?: boolean;
   /**
    * When true, the title is set with `title.absolute`, which bypasses the
@@ -23,10 +29,16 @@ export function pageMetadata({
   description = siteDescription,
   path,
   image,
+  useRouteImage = false,
   noIndex = false,
   absoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const canonical = new URL(path, siteUrl).toString();
+  const resolvedImage =
+    image ??
+    (useRouteImage
+      ? undefined
+      : new URL("/opengraph-image", siteUrl).toString());
   const openGraph = {
     type: "website" as const,
     siteName,
@@ -34,9 +46,11 @@ export function pageMetadata({
     title,
     description,
     url: canonical,
-    ...(image
+    ...(resolvedImage
       ? {
-          images: [{ url: image, width: 1200, height: 630, alt: title }],
+          images: [
+            { url: resolvedImage, width: 1200, height: 630, alt: title },
+          ],
         }
       : {}),
   };
@@ -44,13 +58,18 @@ export function pageMetadata({
   return {
     ...(absoluteTitle ? { title: { absolute: title } } : { title }),
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      types: {
+        "text/plain": new URL("/llms.txt", siteUrl).toString(),
+      },
+    },
     openGraph,
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      ...(resolvedImage ? { images: [resolvedImage] } : {}),
     },
     robots: noIndex
       ? { index: false, follow: true }

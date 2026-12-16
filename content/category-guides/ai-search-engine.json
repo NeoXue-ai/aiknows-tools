@@ -1,6 +1,6 @@
 {
   "title": "AI Search Engines for Source Discovery and Answers",
-  "description": "Compare AI search engines for finding sources and synthesizing answers. Review citation quality, freshness, search scope, and how uncertainty is communicated.",
+  "description": "Compare AI search engines for source discovery and cited answers. Review citation accuracy, freshness, search scope, and transparency.",
   "introduction": "AI search engines combine information discovery with generated answers or summaries. They can help orient a question, find useful sources, and compare material without opening every result first. The important boundary is between what a source actually supports and what the system synthesizes or infers. This category focuses on finding information beyond a supplied document; document chat works with an uploaded collection, and general assistants may offer search as only one feature.",
   "capabilities": [
     "Find relevant pages or documents in the search scope the service supports.",

@@ -3,14 +3,17 @@ import { siteUrl } from "@/lib/site";
 
 const AI_BOTS = [
   // search-augmented citation crawlers — these power Google AI Overviews,
-  // Perplexity, Apple Intelligence. Allow by default so AI engines can
-  // cite our published catalog entries.
+  // ChatGPT Search, Perplexity, Claude Search, DuckAssist, Apple Intelligence.
   "OAI-SearchBot",
   "ChatGPT-User",
   "PerplexityBot",
   "Perplexity-User",
+  "Claude-SearchBot",
+  "DuckAssistBot",
   "Google-Extended",
+  "Applebot",
   "Applebot-Extended",
+  "MistralAI-User",
   // training crawlers — public catalog data, opt-in helps with citation
   // coverage as models refresh.
   "GPTBot",

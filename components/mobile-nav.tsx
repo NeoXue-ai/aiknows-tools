@@ -10,7 +10,8 @@ const LINKS = [
   { href: "/tools", label: "Discover" },
   { href: "/categories", label: "Categories" },
   { href: "/collections", label: "Collections" },
-  { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/about", label: "About" },
 ];
 export function MobileNav() {
   const [open, setOpen] = useState(false);

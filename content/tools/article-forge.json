@@ -26,5 +26,11 @@
   "subcategory": "ai-writer",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "seo": {
+      "title": "Article Forge: AI Article Writer & Alternatives",
+      "description": "Article Forge generates structured long-form articles from keywords with headings and media for SEO workflows. Compare details and AI writer alternatives."
+    }
+  }
 }

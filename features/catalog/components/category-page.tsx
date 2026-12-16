@@ -189,7 +189,11 @@ async function CategoryHub({
     description: description ?? `Explore AI tools in ${category.name}.`,
   });
   const hubBreadcrumbJsonLd = breadcrumbJsonLd(
-    [{ label: "Categories", href: "/categories" }, { label: category.name }],
+    [
+      { label: "Home", href: "/" },
+      { label: "Categories", href: "/categories" },
+      { label: category.name },
+    ],
     siteUrl,
   );
 
@@ -259,6 +263,9 @@ async function CategoryHub({
 
       <div className="grid gap-10 py-10">
         <div className="min-w-0">
+          <h2 className="sr-only">
+            {category.name} tools ({tools.length.toLocaleString()})
+          </h2>
           <Suspense
             fallback={
               <CatalogFallback
@@ -352,6 +359,7 @@ async function SubCategoryPage({
   });
   const subBreadcrumbJsonLd = breadcrumbJsonLd(
     [
+      { label: "Home", href: "/" },
       { label: "Categories", href: "/categories" },
       ...(parent
         ? [{ label: parent.name, href: `/categories/${parent.slug}` }]
@@ -423,6 +431,9 @@ async function SubCategoryPage({
 
       <div className="grid gap-10 py-10">
         <div className="min-w-0">
+          <h2 className="sr-only">
+            {sub.name} tools ({tools.length.toLocaleString()})
+          </h2>
           <Suspense
             fallback={
               <CatalogFallback

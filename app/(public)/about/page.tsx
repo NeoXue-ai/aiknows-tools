@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const description =
-  "Learn how AIKnows helps you discover AI tools, compare product information, and explore source-based category guides.";
+  "Learn how AIKnows curates AI tools, builds source-backed category guides, and helps teams compare features, pricing models, and alternatives.";
 
 export const metadata = pageMetadata({
-  title: "About Our AI Tools Directory",
+  title: "About Our Independent AI Tools Directory",
   description,
   path: "/about",
 });

@@ -25,5 +25,85 @@
   "subcategory": "ai-analytics",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Billy AI invoice automation",
+          "text": "Extracts invoice fields, suggests GL coding from company history, flags duplicate bills, and learns approval routing patterns."
+        },
+        {
+          "label": "Two-way and three-way PO matching",
+          "text": "Matches invoice line items against purchase orders and receipts, surfacing discrepancies for rapid AP review."
+        },
+        {
+          "label": "Invoice-centered collaboration and ERP sync",
+          "text": "Keeps approver and vendor comments directly on each bill while syncing natively with NetSuite, QuickBooks, Sage, SAP, Dynamics, and Acumatica."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Mid-market AP automation",
+          "text": "Eliminate manual data entry and scattered email approval chains without replacing your existing accounting ERP."
+        },
+        {
+          "label": "Procure-to-pay consolidation",
+          "text": "Extend invoice automation with optional vendor management, procurement, Direct Pay, and corporate card modules."
+        }
+      ],
+      "limitations": [
+        "Custom annual quote-based pricing with no public self-serve tier.",
+        "Add-ons such as Direct Pay, corporate cards, and advanced procurement are scoped separately from core AP."
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "pricingNote": "Stampli offers custom annual subscriptions typically scaled by monthly invoice volume rather than per-user seats. Request a tailored quote on the official pricing page.",
+      "pricingUrl": "https://www.stampli.com/pricing/",
+      "alternatives": [
+        {
+          "slug": "bill-com-ai",
+          "reason": "Compare for SMB-to-mid-market AP/AR automation and domestic or international vendor payments."
+        },
+        {
+          "slug": "ramp",
+          "reason": "Compare for corporate cards, expense management, procurement, and automated bill pay in one platform."
+        },
+        {
+          "slug": "vic-ai",
+          "reason": "Compare for autonomous AI invoice processing and PO matching built for high-volume finance teams."
+        },
+        {
+          "slug": "tipalti-ai",
+          "reason": "Compare for global payables automation, tax compliance, and multi-currency supplier payouts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Stampli AP automation platform",
+          "url": "https://www.stampli.com"
+        },
+        {
+          "label": "Stampli pricing",
+          "url": "https://www.stampli.com/pricing/"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "What does Billy AI do in Stampli?",
+        "answer": "Billy is Stampli's embedded AP AI assistant that captures invoice line items, auto-codes GL accounts based on past bills, detects duplicate invoices, assists with PO matching, and routes approvals."
+      },
+      {
+        "question": "Which accounting ERPs integrate with Stampli?",
+        "answer": "Stampli integrates directly with major ERPs including NetSuite, QuickBooks, Sage Intacct, Microsoft Dynamics, SAP, and Acumatica without changing your ERP as the system of record."
+      }
+    ],
+    "seo": {
+      "title": "Stampli: AI Accounts Payable & Alternatives",
+      "description": "Stampli automates accounts payable with Billy AI invoice capture, GL coding, PO matching, and ERP integrations. Explore pricing and AP alternatives."
+    }
+  }
 }

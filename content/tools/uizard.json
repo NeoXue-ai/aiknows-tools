@@ -25,5 +25,85 @@
   "subcategory": "ai-graphic-design",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Autodesigner text-to-UI",
+          "text": "Generate editable multi-screen app and website mockups from plain-language prompts and iterate on screens conversationally."
+        },
+        {
+          "label": "Screenshot and wireframe scanners",
+          "text": "Upload hand-drawn paper wireframes or existing app screenshots to convert them into editable digital UI layouts."
+        },
+        {
+          "label": "Drag-and-drop editor and themes",
+          "text": "Customize generated mockups with pre-built UI components, automated theme palettes, and predicted attention heatmaps."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Rapid product prototyping",
+          "text": "Help product managers, founders, and developers visualize multi-screen flows before committing engineering time."
+        },
+        {
+          "label": "Redesigning existing screens",
+          "text": "Scan live product screenshots into editable mockups to test layout changes and share clickable prototypes with stakeholders."
+        }
+      ],
+      "limitations": [
+        "Free tier limits monthly AI generations and advanced Autodesigner features.",
+        "Geared toward rapid ideation and non-designers rather than complex design-system engineering in Figma."
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "pricingNote": "Uizard has a Free plan with limited monthly AI generations plus paid Pro, Business, and Enterprise creator plans billed monthly or annually.",
+      "pricingUrl": "https://uizard.io/pricing",
+      "alternatives": [
+        {
+          "slug": "figma-make",
+          "reason": "Compare for prompt-to-prototype workflows tightly connected to Figma design systems."
+        },
+        {
+          "slug": "visily",
+          "reason": "Compare for non-designer wireframing, screenshot-to-design, and team diagramming."
+        },
+        {
+          "slug": "galileo-ai",
+          "reason": "Compare for high-fidelity UI screen generation from text prompts."
+        },
+        {
+          "slug": "magic-patterns",
+          "reason": "Compare for generating interactive frontend UI components and prototypes from prompts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Uizard official site",
+          "url": "https://uizard.io"
+        },
+        {
+          "label": "Uizard pricing",
+          "url": "https://uizard.io/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Can Uizard turn sketches or screenshots into editable UI mockups?",
+        "answer": "Yes. Uizard includes Wireframe Scanner for hand-drawn sketches and Screenshot Scanner for converting existing app or web screenshots into editable designs."
+      },
+      {
+        "question": "Does Uizard have a free plan?",
+        "answer": "Yes. Uizard offers a Free tier with limited AI generations and basic templates; paid Pro and Business tiers unlock higher limits and Autodesigner 2.0."
+      }
+    ],
+    "seo": {
+      "title": "Uizard: AI UI Design, Pricing & Alternatives",
+      "description": "Uizard turns text prompts, paper sketches, and screenshots into editable UI mockups with Autodesigner. Explore free vs Pro plans and alternatives."
+    }
+  }
 }

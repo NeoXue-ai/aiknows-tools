@@ -1,6 +1,6 @@
 {
-  "title": "Text to Speech AI Tools for Narration and Listening",
-  "description": "Explore text to speech AI for turning scripts and documents into audio. Compare pronunciation controls, voice options, language support, and delivery formats.",
+  "title": "Text-to-Speech AI Tools for Voice Narration",
+  "description": "Explore text-to-speech AI for turning scripts and documents into natural audio. Compare voices, languages, pronunciation, and export formats.",
   "introduction": "Text to speech AI converts written material into spoken audio. It can support narration, reading assistance, product interfaces, and other listening experiences. The central input is text, which distinguishes this category from speech transcription and voice conversion. AI Voice Generator overlaps strongly but can include broader voice production workflows. AI Voice Cloning is a narrower choice when reproducing an authorized existing voice, rather than selecting an available synthetic voice, is the key requirement.",
   "capabilities": [
     "Convert supplied text into spoken audio using supported voices and language settings.",

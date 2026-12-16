@@ -25,5 +25,89 @@
   "subcategory": "productivity-tools",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "guide": {
+      "checkedAt": "2026-12-16",
+      "features": [
+        {
+          "label": "Universal task inbox",
+          "text": "Consolidates tasks and messages from Gmail, Slack, Notion, Asana, Jira, Trello, ClickUp, Todoist, and GitHub into one inbox."
+        },
+        {
+          "label": "Drag-and-drop time blocking",
+          "text": "Schedule tasks directly onto Google, Outlook, or iCloud calendars with two-way sync and fast rescheduling."
+        },
+        {
+          "label": "Command Bar and daily rituals",
+          "text": "Capture tasks from anywhere via keyboard shortcuts, run guided daily planning and shutdown rituals, and share booking availability."
+        }
+      ],
+      "useCases": [
+        {
+          "label": "Managing tasks across scattered work tools",
+          "text": "Keep a single daily schedule when assignments arrive across Slack messages, email threads, and project trackers."
+        },
+        {
+          "label": "Structured timeboxing",
+          "text": "Protect deep-work focus blocks on your calendar alongside meetings and share open booking slots without switching apps."
+        }
+      ],
+      "limitations": [
+        "No permanent free tier; only a 7-day free trial is available before a paid Pro subscription.",
+        "Geared toward individual high-output scheduling rather than full team project management."
+      ],
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "Android"
+      ],
+      "pricingNote": "Akiflow offers a 7-day free trial followed by paid Pro monthly and discounted annual billing. Student discounts and AI add-ons are listed on the official pricing page.",
+      "pricingUrl": "https://akiflow.com/pricing",
+      "alternatives": [
+        {
+          "slug": "sunsama",
+          "reason": "Compare for guided calm daily planning rituals and multi-tool task aggregation."
+        },
+        {
+          "slug": "reclaim-ai",
+          "reason": "Compare for automated AI calendar defense, habit scheduling, and smart team meeting links."
+        },
+        {
+          "slug": "clockwise-ai",
+          "reason": "Compare for automatic team calendar optimization that opens uninterrupted focus time."
+        },
+        {
+          "slug": "todoist",
+          "reason": "Compare for a lower-cost cross-platform task manager with lightweight calendar views."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Akiflow official website",
+          "url": "https://akiflow.com"
+        },
+        {
+          "label": "Akiflow pricing",
+          "url": "https://akiflow.com/pricing"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Does Akiflow have a free plan?",
+        "answer": "Akiflow does not have a permanent free tier, but it offers a 7-day free trial before paid monthly or annual Pro billing."
+      },
+      {
+        "question": "Which apps and calendars integrate with Akiflow?",
+        "answer": "Akiflow supports two-way sync with Google Calendar, Outlook, and iCloud, and pulls tasks from Slack, Gmail, Notion, Asana, Jira, ClickUp, Todoist, Trello, GitHub, and Zapier."
+      }
+    ],
+    "seo": {
+      "title": "Akiflow: Time Blocking Planner & Alternatives",
+      "description": "Akiflow combines tasks from Slack, Gmail, Notion, and Asana with drag-and-drop calendar time blocking. Explore features, Pro pricing, and alternatives."
+    }
+  }
 }

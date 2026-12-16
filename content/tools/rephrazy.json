@@ -72,6 +72,10 @@
         "url": "https://www.grammarly.com",
         "context": "the standard grammar checker across browsers and apps"
       }
-    ]
+    ],
+    "seo": {
+      "title": "Rephrazy: Free AI Writing Tools & Alternatives",
+      "description": "Rephrazy (rephrazy.com) offers free online AI tools to rewrite, summarize, and draft text in the browser. Review details and similar AI writers."
+    }
   }
 }

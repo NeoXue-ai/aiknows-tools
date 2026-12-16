@@ -22,4 +22,6 @@ test("category pagination describes its tool list rather than the first-page gui
   assert.equal(second.title, "AI Image Generator — Page 2");
   assert.match(second.description as string, /page 2/i);
   assert.notEqual(first.description, second.description);
+  assert.deepEqual(first.robots, { index: true, follow: true });
+  assert.deepEqual(second.robots, { index: false, follow: true });
 });

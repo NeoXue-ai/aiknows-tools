@@ -6,13 +6,19 @@
   "url": "https://showflik.com/movie-end-time-calculator/",
   "logo_url": "https://pub-459c6f6553344cc393826444731f5707.r2.dev/upload-1762025927111.png",
   "screenshot_url": "/screenshots/movie-end-time-calculator.webp",
-  "primary_category": "research-data",
+  "primary_category": "productivity",
   "tags": [],
   "pricing_detail": null,
   "source": "https://findly.tools",
   "dr": 3.8,
-  "subcategory": null,
+  "subcategory": "ai-entertainment",
   "is_featured": false,
   "is_verified": false,
-  "published_at": null
+  "published_at": null,
+  "editorial": {
+    "seo": {
+      "title": "Movie End Time Calculator: Movie Finish Time",
+      "description": "Movie End Time Calculator finds the exact time a movie or TV episode ends based on start time and runtime, including breaks or previews."
+    }
+  }
 }
